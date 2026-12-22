@@ -3,7 +3,7 @@ import './InfoCards.css';
 
 function InfoCards() {
 	return (
-		<div className="container d-flex info-cards_container mb-100">
+		<div className="container info-cards_container mb-100">
 			<div className="info-card">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"

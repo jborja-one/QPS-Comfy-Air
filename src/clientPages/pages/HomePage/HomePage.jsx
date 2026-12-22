@@ -20,9 +20,9 @@ const HomePage = () => {
 			<div className="">
 				<div className="header-img_container position-relative">
 					<img
-						className="img-fluid position-relative"
+						className="home-hero-img"
 						src={Home_img}
-						alt="logo"
+						alt="Comfy Air heating and cooling installation"
 					/>
 					<h2 className="home-header_title position-absolute bold-text">
 						Installation <br></br> Services & <br></br> Repair
