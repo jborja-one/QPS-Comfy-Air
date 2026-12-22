@@ -17,7 +17,7 @@ const Footer = () => {
 					aria-hidden="true"
 				/>
 			</div>
-			<div className="footer-content_container position-absolute">
+			<div className="footer-content_container">
 				<div className="footer-content_row row">
 					<div className="footer-content col">
 						<img
