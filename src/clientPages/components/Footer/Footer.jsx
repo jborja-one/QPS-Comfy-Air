@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import FooterBg from '../../../images/footer-bghd-img.png';
 import Logo from '../../../images/Logo-nobg.png';
 
@@ -6,25 +7,27 @@ import './Footer.css';
 
 const Footer = () => {
 	return (
-		<div className="footer-container container-fluid position-relative">
+		<footer className="footer-container container-fluid position-relative">
 			<div className="footer-img_container d-flex justify-content-center position-relative">
 				<img
 					className="position-relative"
 					width="40%"
 					src={FooterBg}
-					alt="logo"
+					alt=""
+					aria-hidden="true"
 				/>
 			</div>
 			<div className="footer-content_container position-absolute">
 				<div className="footer-content_row row">
 					<div className="footer-content col">
 						<img
-							className="footer-logo im-fluid"
+							className="footer-logo img-fluid"
 							src={Logo}
-							alt="logo"
+							alt="Comfy Air"
 						/>
 						<h2 className="lg-text reg-text mb-5">
-							Installation Services & <br></br>Repair
+							Installation Services &amp; <br />
+							Repair
 						</h2>
 						<div className="d-flex my-3">
 							<svg
@@ -32,14 +35,17 @@ const Footer = () => {
 								width="24"
 								height="24"
 								fill="#09aeb8"
-								class="bi bi-envelope-fill"
-								viewBox="0 0 16 16">
-								<path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z" />
+								className="bi bi-envelope-fill"
+								viewBox="0 0 16 16"
+								aria-hidden="true">
+								<path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-657-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z" />
 							</svg>
 							<h4 className="footer-email md-text reg-text ms-3">
-								Email: comfyair@gmail.com
+								Email:{' '}
+								<a href="mailto:comfyair@gmail.com">
+									comfyair@gmail.com
+								</a>
 							</h4>
-							 
 						</div>
 						<div className="d-flex my-3">
 							<svg
@@ -47,15 +53,17 @@ const Footer = () => {
 								width="24"
 								height="24"
 								fill="#09aeb8"
-								class="bi bi-telephone-fill mt-3"
-								viewBox="0 0 16 16">
+								className="bi bi-telephone-fill mt-3"
+								viewBox="0 0 16 16"
+								aria-hidden="true">
 								<path
-									fill-rule="evenodd"
+									fillRule="evenodd"
 									d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"
 								/>
 							</svg>
 							<h4 className="footer-phone md-text reg-text ms-3 mt-3">
-								Phone: (801) 688-6619
+								Phone:{' '}
+								<a href="tel:+18016886619">(801) 688-6619</a>
 							</h4>
 						</div>
 					</div>
@@ -65,62 +73,62 @@ const Footer = () => {
 							<div className="d-flex my-3">
 								<ul className="footer-ul">
 									<li>
-										<a className="footer-links" href="/">
+										<Link className="footer-links" to="/">
 											Home
-										</a>
+										</Link>
 									</li>
 									<li>
-										<a
+										<Link
 											className="footer-links"
-											href="/about">
+											to="/about">
 											About
-										</a>
+										</Link>
 									</li>
 									<li>
-										<a
+										<Link
 											className="footer-links"
-											href="/services-cooling/#cooling">
+											to="/services-cooling">
 											Services
-										</a>
+										</Link>
 									</li>
 									<li>
-										<a
+										<Link
 											className="footer-links"
-											href="/contact">
+											to="/contact">
 											Contact Us
-										</a>
+										</Link>
 									</li>
 								</ul>
 							</div>
 							<div className="d-flex my-3">
 								<ul className="footer-ul">
 									<li>
-										<a
+										<Link
 											className="footer-links"
-											href="/services-cooling/#cooling">
+											to="/services-cooling">
 											Cooling Services
-										</a>
+										</Link>
 									</li>
 									<li>
-										<a
+										<Link
 											className="footer-links"
-											href="/services-heating/#heating">
+											to="/services-heating">
 											Heating Services
-										</a>
+										</Link>
 									</li>
 									<li>
-										<a
+										<Link
 											className="footer-links"
-											href="/services-maintenance/#maintenance">
-											Maintenance & Repair
-										</a>
+											to="/services-maintenance">
+											Maintenance &amp; Repair
+										</Link>
 									</li>
 									<li>
-										<a
+										<Link
 											className="footer-links"
-											href="/services-diagnostics/#diagnostics">
+											to="/services-diagnostics">
 											Diagnostic Services
-										</a>
+										</Link>
 									</li>
 								</ul>
 							</div>
@@ -128,7 +136,7 @@ const Footer = () => {
 					</div>
 				</div>
 			</div>
-		</div>
+		</footer>
 	);
 };
 
