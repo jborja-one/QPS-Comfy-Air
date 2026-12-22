@@ -9,10 +9,7 @@ import ServiceHeatingPage from './clientPages/pages/ServiceHeatingPage/ServiceHe
 import ServiceMaintenancePage from './clientPages/pages/ServiceMaintenancePage/ServiceMaintenancePage';
 import ReviewFormPage from './clientPages/pages/ReviewFormPage/ReviewFormPage';
 import ContactPage from './clientPages/pages/ContactPage/ContactPage';
-
 import Footer from './clientPages/components/Footer/Footer';
-
-import './App.css';
 
 function App() {
 	return (
