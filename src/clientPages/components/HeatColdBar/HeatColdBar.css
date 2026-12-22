@@ -1,11 +1,40 @@
-.hot-cold_container{
+.hot-cold_container {
     background-image: url(../../../images/hot-and-cold-bg.jpeg);
     background-size: cover;
-
+    background-position: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-6, 1.5rem);
+    padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 5vw, 3rem);
 }
 
-    .hot-cold_content{
-        background-color: #ffd764;
-        padding: 40px;
-        width: 350px;
+.hot-cold_content {
+    background-color: var(--color-brand, #ffd764);
+    padding: clamp(1.25rem, 4vw, 40px);
+    width: min(350px, 100%);
+}
+
+.banner-logo {
+    width: clamp(160px, 30vw, 400px);
+    height: auto;
+}
+
+@media screen and (max-width: 768px) {
+    .hot-cold_container {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
     }
+
+    .hot-cold_content {
+        margin-inline: auto;
+    }
+
+    .banner-logo {
+        display: block;
+        margin-inline: auto;
+    }
+}
