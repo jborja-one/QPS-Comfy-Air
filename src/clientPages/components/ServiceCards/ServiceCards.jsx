@@ -1,97 +1,75 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 import AirConditioningPhoto from '../../../images/service-card-air-conditioning.jpeg';
 import HeatingPhoto from '../../../images/service-card-heating.jpeg';
 import RepairPhoto from '../../../images/repair-photo.jpeg';
 import './ServiceCards.css';
 
+const services = [
+	{
+		id: 'cooling',
+		title: 'Air Conditioning',
+		image: AirConditioningPhoto,
+		alt: 'Air conditioning service',
+		text: 'Full diagnostic and planning for the best service and equipment available for your home or business.',
+		to: '/services-cooling',
+	},
+	{
+		id: 'heating',
+		title: 'Heating',
+		image: HeatingPhoto,
+		alt: 'Heating service',
+		text: 'Full diagnostic and planning for the best service and equipment available for your home or business.',
+		to: '/services-heating',
+	},
+	{
+		id: 'repairs',
+		title: 'Repairs',
+		image: RepairPhoto,
+		alt: 'HVAC repair service',
+		text: 'A proper diagnostic is key for a professional repair. Misdiagnosis are often the cause for equipment failures.',
+		to: '/services-maintenance',
+	},
+];
+
 function ServiceCards() {
 	return (
-		<>
-			<div className="container-fluid my-100 pt-100 service-cards_container">
-				<div className="d-flex justify-content-center">
-					<h2 className="home-about_title lg-text reg-text text-center mb-100 fs-1">
-						Our Services
-					</h2>
-				</div>
-				<div className="service-card_box row mx-auto my-auto pb-100">
-					<div className="col-6 col-md-4 service-card d-flex align-items-center flex-column">
+		<section className="service-cards_container">
+			<h2 className="lg-text reg-text text-center service-cards_title">
+				Our Services
+			</h2>
+			<div className="service-card_box">
+				{services.map((service) => (
+					<article className="service-card" key={service.id}>
 						<img
-							className="img-fluid service-card_img"
-							src={AirConditioningPhoto}
-							alt="air conditioning"
+							className="service-card_img"
+							src={service.image}
+							alt={service.alt}
 						/>
 						<div className="service-card_content">
-							<h3 className="lg-text reg-text service-card_title my-5">
-								Air Conditioning
+							<h3 className="lg-text reg-text service-card_title">
+								{service.title}
 							</h3>
-							<p className="sm-text light-text service-card_text my-4 py-3 px-3">
-								Full diagnostic and planning for the best
-								service and equipment available for your home or
-								business.
+							<p className="sm-text light-text service-card_text">
+								{service.text}
 							</p>
-							<a
-								className="service-card_btn bold-text"
-								href="/services-cooling/#services-cooling">
+							<Link className="service-card_btn bold-text" to={service.to}>
 								Learn More
-							</a>
+							</Link>
 						</div>
-					</div>
-					<div className="col-6 col-md-4 service-card d-flex align-items-center flex-column">
-						<img
-							className="img-fluid service-card_img"
-							src={HeatingPhoto}
-							alt="air conditioning"
-						/>
-						<div className="service-card_content">
-							<h3 className="lg-text reg-text service-card_title my-5">
-								Heating
-							</h3>
-							<p className="sm-text light-text service-card_text my-4 py-3 px-3">
-								Full diagnostic and planning for the best
-								service and equipment available for your home or
-								business.
-							</p>
-							<a
-								className="service-card_btn bold-text"
-								href="/services-heating/#heating">
-								Learn More
-							</a>
-						</div>
-					</div>
-					<div className="col-6 col-md-4 service-card service-card_last-card d-flex align-items-center flex-column">
-						<img
-							className="img-fluid service-card_img"
-							src={RepairPhoto}
-							alt="air conditioning"
-						/>
-						<div className="service-card_content">
-							<h3 className="lg-text reg-text service-card_title my-5">
-								Repairs
-							</h3>
-							<p className="sm-text light-text service-card_text my-4 py-3 px-3">
-								A proper diagnostic is key for a professional
-								repair. Misdiagnosis are often the cause for
-								equipment failures.
-							</p>
-							<a
-								className="service-card_btn bold-text"
-								href="/services-maintenance/#maintenance">
-								Learn More
-							</a>
-						</div>
-					</div>
-				</div>
-				<div className="mid-banner d-flex justify-content-around align-items-center py-100">
-					<h2 className="lg-text reg-text text-center fs-1">
-						No Overtime Charges, 7 Days a Week
-					</h2>
-					<a className="banner-btn bold-text" href="/contact">
-						Get a Free Quote
-					</a>
-				</div>
+					</article>
+				))}
 			</div>
-		</>
+			<div className="mid-banner">
+				<h2 className="lg-text reg-text text-center">
+					No Overtime Charges, 7 Days a Week
+				</h2>
+				<Link className="banner-btn bold-text" to="/contact">
+					Get a Free Quote
+				</Link>
+			</div>
+		</section>
 	);
 }
 

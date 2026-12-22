@@ -1,190 +1,94 @@
-.service-cards_container{
+.service-cards_container {
     background-color: #f1f1f1;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-    padding-right: 0;
+    padding-top: clamp(2.5rem, 8vw, 100px);
 }
 
-.service-card_content{
+.service-cards_title {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    margin-bottom: clamp(2rem, 6vw, 100px);
+    padding: 0 1rem;
+}
+
+.service-card_box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+    max-width: var(--max-width, 1200px);
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 5vw, 3rem) clamp(2.5rem, 8vw, 100px);
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.service-card_img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    box-shadow: 15px 15px 20px lightgrey;
+}
+
+.service-card_content {
     background-color: white;
-    /* border: 2px solid black; */
-    width: 80%;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    box-shadow: 15px 15px 20px lightgrey
+    box-shadow: 15px 15px 20px lightgrey;
+    padding: var(--space-6, 1.5rem);
 }
 
-.service-card_img{
-    width: 80%;
-    box-shadow: 15px 15px 20px lightgrey
+.service-card_title {
+    margin: var(--space-4, 1rem) 0;
 }
 
-.service-card_text{
-    padding-bottom: 10% !important;
+.service-card_text {
+    flex: 1;
+    margin-bottom: var(--space-6, 1.5rem);
 }
 
-.service-card_btn{
-    font-family: 'kumbh Sans', sans-serif;
+.service-card_btn {
+    font-family: var(--font-sans);
     font-size: 21px;
-    padding: 23px 115px;
-    border: none;
-    background-color: #09aeb8;
+    padding: 1rem clamp(1.5rem, 6vw, 115px);
+    background-color: var(--color-accent, #09aeb8);
     color: white;
     text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-    .service-card_btn:hover{
-        color: black;
-        background-color: #ffd764;
-        text-decoration: none;
-    }
-
-.mid-banner{
-    background-color: #ffd764;
+.service-card_btn:hover {
+    color: black;
+    background-color: var(--color-brand, #ffd764);
 }
 
-.banner-btn{
-    font-family: 'kumbh Sans', sans-serif;
+.mid-banner {
+    background-color: var(--color-brand, #ffd764);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1rem, 4vw, 3rem);
+    padding: clamp(2rem, 6vw, 100px) 1rem;
+    text-align: center;
+}
+
+.banner-btn {
+    font-family: var(--font-sans);
     font-size: 21px;
-    padding: 23px 115px;
-    border: none;
+    padding: 1rem clamp(1.5rem, 6vw, 115px);
     background-color: #38373c;
     color: white;
     text-decoration: none;
+    transition: background-color 0.2s ease;
 }
 
-    .banner-btn:hover{
-        color: white;
-        background-color: #09aeb8;
-        text-decoration: none;
-    }
-
-@media screen and (max-width: 480px){
-    .service-cards_container{
-        margin-bottom: 0 !important;
-        padding-top: 50px !important;
-    }
-
-    .service-card_box{
-        display: flex;
-        justify-content: center;
-    }
-
-        .service-card_last-card{
-            margin-top: 50px;
-        }
-
-    .home-about_title{
-        margin-bottom: 50px !important;
-    }
-
-
-    .service-card_content{
-        width: 100%;
-    }
-    .service-card_img{
-        width: 100%;
-    }
-
-    .service-card_title{
-        font-size: 20px;
-        margin-bottom: 0 !important;
-    }
-
-    .service-card_text{
-        font-size: 15px;
-        padding-bottom: 10% !important;
-    }
-    .service-card_btn{
-        font-size: 15px;
-        padding: 10px 20px;
-    }
-
-    .mid-banner{
-        padding: 50px 0;
-    }
-
-        .mid-banner h2{
-            font-size: 15px !important;
-        }
-
-        .mid-banner a{
-            font-size: 15px;
-            padding: 17px 7px;
-        }
-
-    .hot-cold_container{
-        display: none !important;
-    }
-}
-
-@media screen and (min-width: 481px) and (max-width: 768px) {
-    .service-cards_container{
-        margin-bottom: 0 !important;
-        padding-top: 50px !important;
-    }
-
-    .service-card_box{
-        display: flex;
-        justify-content: center;
-    }
-
-        /* .serivce-card_last-card{
-            margin-top: 50px;
-        } */
-
-    .home-about_title{
-        margin-bottom: 50px !important;
-    }
-
-
-    .service-card_content{
-        width: 100%;
-    }
-    .service-card_img{
-        width: 100%;
-    }
-
-    .service-card_title{
-        font-size: 20px;
-        margin-bottom: 0 !important;
-    }
-
-    .service-card_text{
-        font-size: 15px;
-        padding-bottom: 10% !important;
-    }
-    .service-card_btn{
-        font-size: 15px;
-        padding: 10px 20px;
-    }
-
-    .mid-banner{
-        padding: 50px 0;
-    }
-
-        .mid-banner h2{
-            font-size: 20px !important;
-        }
-
-        .mid-banner a{
-            font-size: 15px;
-            padding: 20px 25px;
-        }
-
-    .hot-cold_content{
-        padding: 20px !important;
-    }
-
-        .hot-cold_content p{
-            font-size: 10px !important;
-        }
-
-        .hot-cold_content h2{
-            font-size: 20px !important;
-        }
-
-    .banner-logo{
-        width: 400px;
-    }
+.banner-btn:hover {
+    color: white;
+    background-color: var(--color-accent, #09aeb8);
 }
