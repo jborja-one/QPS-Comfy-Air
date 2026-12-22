@@ -1,11 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import {
-	clearErrors,
-	createMessage,
-} from '../../../store/actions/messageActions';
+import React, { useState } from 'react';
 
 import WhyChooseUs from '../../components/WhyChooseUs/WhyChooseUs';
 import InfoCards from '../../components/InfoCards/InfoCards';
@@ -14,16 +7,14 @@ import Button from '../../../shared/components/FormElements/Button';
 
 import ContactHeader from '../../../images/contact-header.jpeg';
 import User from '../../../images/user.jpeg';
-import emailjs from '@emailjs/browser';
 import './ContactPage.css';
-import Footer from '../../components/Footer/Footer';
+
+// TODO: Richar's business email. Until set, the form asks visitors to call
+// instead of pretending the message was sent. The product quote-form embed
+// replaces this whole submit handler later.
+const BUSINESS_EMAIL = 'richarborja@gmail.com';
 
 function ContactPage() {
-	const dispatch = useDispatch();
-	const navigate = useNavigate();
-
-	const { messages, error } = useSelector((state) => state.messages);
-
 	const [formMessage, setFormMessage] = useState({
 		fullName: '',
 		phoneNumber: '',
@@ -31,64 +22,46 @@ function ContactPage() {
 		service: '',
 		message: '',
 	});
+	const [notice, setNotice] = useState('');
 
 	const { fullName, phoneNumber, email, service, message } = formMessage;
 
-	// const onChange = (e) => {
-	// 	setFormMessage((prevState) => ({
-	// 		...prevState,
-	// 		[e.target.name]: e.target.value,
-	// 	}));
-	// };
-
-	useEffect(() => {
-		if (error) {
-			toast.error(error);
-		}
-
-		dispatch(clearErrors());
-	}, [messages, error, navigate, dispatch]);
+	const handleChange = (e) => {
+		setFormMessage((prev) => ({
+			...prev,
+			[e.target.name]: e.target.value,
+		}));
+	};
 
 	const handleSubmit = (e) => {
 		e.preventDefault();
-		dispatch(
-			createMessage({
-				fullName,
-				phoneNumber,
-				email,
-				service,
-				message,
-			})
-		);
-		dispatch(clearErrors());
 
-		toast.success('Message sent successfully');
-
-		setFormMessage({
-			fullName: '',
-			phoneNumber: '',
-			email: '',
-			service: '',
-			message: '',
-		});
-
-		emailjs.sendForm(
-			'service_hehbavc',
-			'template_50ko7sd',
-			e.target,
-			'eI07DrI2A9b126Ij8'
-		);
-
-		if (messages && !error) {
-			navigate('/');
+		if (!BUSINESS_EMAIL) {
+			setNotice(
+				'Online requests are being set up — please call us and we will take care of you right away.'
+			);
+			return;
 		}
+
+		const subject = encodeURIComponent(
+			`Quote request: ${service} — ${fullName}`
+		);
+		const body = encodeURIComponent(
+			`Name: ${fullName}\nPhone: ${phoneNumber}\nEmail: ${email}\nService: ${service}\n\n${message}`
+		);
+		window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+		setNotice('Opening your email app to send the request…');
 	};
 
 	return (
 		<>
 			<div className="header-container position-relative">
-				<div className="header-img_container ">
-					<img className="img-fluid" src={ContactHeader} alt="logo" />
+				<div className="header-img_container">
+					<img
+						className="img-fluid"
+						src={ContactHeader}
+						alt="Comfy Air technician at work"
+					/>
 					<h1 className="contact-header_title position-absolute bold-text">
 						Contact Us
 					</h1>
@@ -105,12 +78,16 @@ function ContactPage() {
 						</h3>
 						<h5 className="md-text light-text mt-5">
 							We offer installation services for A/C and heating
-							systems, <br></br> as well as repairs and diagnostic
+							systems, as well as repairs and diagnostic
 							services. We are here to help you with any questions
 							you may have.
 						</h5>
 						<div className="container contact-user_img">
-							<img className="img-fluid" src={User} />
+							<img
+								className="img-fluid"
+								src={User}
+								alt="Richar Borja, owner of Comfy Air"
+							/>
 							<div className="container text-center">
 								<h2 className="md-text reg-text">
 									Richar Borja
@@ -120,93 +97,73 @@ function ContactPage() {
 						</div>
 					</div>
 					<div className="col-md-8">
-						<div className="">
+						<div>
 							<h4 className="lg-text reg-text text-center mb-3">
 								Get a Free Quote
 							</h4>
 							<h3 className="md-text light-text text-center footer-form_subtitle mb-3">
-								To request a service call <br></br>please fill
-								out the form below
+								To request a service call please fill out the
+								form below
 							</h3>
 							<form onSubmit={handleSubmit}>
-								<div className="d-flex w-100 justify-content-between ">
+								<div className="d-flex w-100 justify-content-between">
 									<div className="form-floating w-100 mx-1">
 										<input
 											type="text"
 											name="fullName"
 											value={fullName}
-											onChange={(e) =>
-												setFormMessage({
-													...formMessage,
-													fullName: e.target.value,
-												})
-											}
+											onChange={handleChange}
 											className="form-control form-input"
 											id="floatingInput"
 											placeholder="Full Name"
 											required
 										/>
-										<label for="floatingInput">
+										<label htmlFor="floatingInput">
 											Full Name
 										</label>
 									</div>
-									<div class="form-floating w-100 mx-1">
+									<div className="form-floating w-100 mx-1">
 										<input
-											type="text"
+											type="tel"
 											name="phoneNumber"
 											value={phoneNumber}
-											onChange={(e) =>
-												setFormMessage({
-													...formMessage,
-													phoneNumber: e.target.value,
-												})
-											}
+											onChange={handleChange}
 											className="form-control form-input"
 											id="floatingPhone"
 											placeholder="Enter Your Phone Number"
 											required
 										/>
-										<label for="floatingPhone">
+										<label htmlFor="floatingPhone">
 											Phone Number
 										</label>
 									</div>
 								</div>
-								<div className="d-flex w-100 justify-content-between ">
-									<div class="form-floating my-4 w-100 mx-1">
+								<div className="d-flex w-100 justify-content-between">
+									<div className="form-floating my-4 w-100 mx-1">
 										<input
 											type="email"
 											name="email"
 											value={email}
-											onChange={(e) =>
-												setFormMessage({
-													...formMessage,
-													email: e.target.value,
-												})
-											}
+											onChange={handleChange}
 											className="form-control form-input"
 											id="floatingEmail"
 											placeholder="Email"
 											required
 										/>
-										<label for="floatingPassword">
+										<label htmlFor="floatingEmail">
 											Email Address
 										</label>
 									</div>
-									<div class="form-floating my-4 w-100 mx-1">
+									<div className="form-floating my-4 w-100 mx-1">
 										<select
 											name="service"
 											value={service}
-											onChange={(e) =>
-												setFormMessage({
-													...formMessage,
-													service: e.target.value,
-												})
-											}
+											onChange={handleChange}
 											className="form-control form-input"
 											id="floatingSelect"
-											aria-label="Floating label select example"
+											aria-label="Select a service"
 											required>
-											<option defaultValue="selected">
+											<option value="">
 												What do you need help with?
 											</option>
 											<option value="cooling">
@@ -216,35 +173,35 @@ function ContactPage() {
 												Heating
 											</option>
 											<option value="maintenance">
-												Maintenance & Repair
+												Maintenance &amp; Repair
 											</option>
 											<option value="diagnostic">
 												Diagnostics
 											</option>
 										</select>
-										<label for="floatingSelect">
+										<label htmlFor="floatingSelect">
 											Select a Service
 										</label>
 									</div>
 								</div>
-								<div class="form-floating w-100">
+								<div className="form-floating w-100">
 									<textarea
 										className="form-control form-input w-100"
 										name="message"
 										value={message}
-										onChange={(e) =>
-											setFormMessage({
-												...formMessage,
-												message: e.target.value,
-											})
-										}
+										onChange={handleChange}
 										placeholder="Your Message Here ..."
 										id="floatingTextarea"
 										required></textarea>
-									<label for="floatingTextarea">
+									<label htmlFor="floatingTextarea">
 										How can we help? ...
 									</label>
 								</div>
+								{notice && (
+									<p className="mt-3" role="status">
+										{notice}
+									</p>
+								)}
 								<div className="footer-btn">
 									<Button
 										className="footer-btn md-btn mt-3"
@@ -259,7 +216,6 @@ function ContactPage() {
 			</div>
 			<InfoCards />
 			<WhyChooseUs />
-			<Footer />
 		</>
 	);
 }

@@ -111,7 +111,6 @@ const AboutPage = () => {
 			</div>
 			<WhyChooseUs />
 			<Services />
-			<Footer />
 		</React.Fragment>
 	);
 };

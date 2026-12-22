@@ -175,7 +175,6 @@ function ServiceHeatingPage() {
 			</div> */}
 			<InfoCards />
 			{/* <Reviews /> */}
-			<Footer />
 		</>
 	);
 }

@@ -176,7 +176,6 @@ function ServiceMaintenancePage() {
 			</div> */}
 			<InfoCards />
 			{/* <Reviews /> */}
-			<Footer />
 		</>
 	);
 }

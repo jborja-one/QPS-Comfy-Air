@@ -43,7 +43,6 @@ const HomePage = () => {
 			<WhyChooseUs />
 			<HeatColdBar />
 			{/* <Reviews /> */}
-			<Footer />
 		</div>
 	);
 };

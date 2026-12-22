@@ -1,27 +1,19 @@
-import React, { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import {
-	clearErrors,
-	createReview,
-} from '../../../store/actions/reviewsActions';
+import React, { useState } from 'react';
 import Logo from '../../../images/Logo-nobg.png';
-import emailjs from '@emailjs/browser';
 import './ReviewFormPage.css';
 
+// Reviews go to Richar by email for now; he approves which ones get
+// published in the Reviews section. Product embed replaces this later.
+const BUSINESS_EMAIL = 'richarborja@gmail.com';
+
 function ReviewPage() {
-	const dispatch = useDispatch();
-	const navigate = useNavigate();
-
-	const { reviews, error } = useSelector((state) => state.reviews);
-
 	const [reviewData, setReviewData] = useState({
 		fullName: '',
 		rating: '',
 		service: '',
 		review: '',
 	});
+	const [submitted, setSubmitted] = useState(false);
 
 	const { fullName, rating, service, review } = reviewData;
 
@@ -32,49 +24,23 @@ function ReviewPage() {
 		}));
 	};
 
-	useEffect(() => {
-		if (error) {
-			toast.error(error);
-		}
-
-		dispatch(clearErrors());
-	}, [reviews, error, navigate, dispatch]);
-
 	const handleSubmit = (e) => {
 		e.preventDefault();
-		dispatch(
-			createReview({
-				fullName,
-				rating,
-				service,
-				review,
-			})
+
+		const subject = encodeURIComponent(
+			`New review (${rating}/5) — ${fullName}`
 		);
-
-		setReviewData({
-			fullName: '',
-			rating: '',
-			service: '',
-			review: '',
-		});
-
-		emailjs.sendForm(
-			'service_hehbavc',
-			'template_7cceu2s',
-			e.target,
-			'eI07DrI2A9b126Ij8'
+		const body = encodeURIComponent(
+			`Name: ${fullName}\nService: ${service}\nRating: ${rating}/5\n\n${review}`
 		);
-
-		if (reviews) {
-			navigate('/reviews');
-			toast.success('Review submitted successfully');
-		}
+		window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+		setSubmitted(true);
 	};
 
 	return (
 		<div className="container review-container">
 			<div className="review-header d-flex">
-				<img src={Logo} alt="ComfyAir Logo" />
+				<img src={Logo} alt="Comfy Air Logo" />
 				<div className="d-flex flex-column align-items-center">
 					<h1 className="review-header_title text-center">
 						<span className="thank-you bold-text">
@@ -92,93 +58,101 @@ function ReviewPage() {
 					Tell us how we did...
 				</h2>
 			</div>
-			<div className="review-form">
-				<form onSubmit={handleSubmit}>
-					<div className="d-flex w-100 mt-5">
-						<div className="form-group me-3">
-							<div class="form-floating w-100 ">
-								<input
-									type="text"
-									name="fullName"
-									value={fullName}
-									onChange={onChange}
-									class="form-control form-input"
-									id="floatingInput"
-									placeholder="Full Name"
-									required
-								/>
-								<label for="floatingInput">Full Name</label>
+			{submitted ? (
+				<p className="text-center my-5" role="status">
+					Thank you! Your email app should open to send your review
+					— just press send there.
+				</p>
+			) : (
+				<div className="review-form">
+					<form onSubmit={handleSubmit}>
+						<div className="d-flex w-100 mt-5">
+							<div className="form-group me-3">
+								<div className="form-floating w-100">
+									<input
+										type="text"
+										name="fullName"
+										value={fullName}
+										onChange={onChange}
+										className="form-control form-input"
+										id="floatingInput"
+										placeholder="Full Name"
+										required
+									/>
+									<label htmlFor="floatingInput">
+										Full Name
+									</label>
+								</div>
+								<div className="form-floating">
+									<select
+										name="service"
+										value={service}
+										onChange={onChange}
+										className="form-select form-input"
+										id="floatingSelect"
+										aria-label="Select a service"
+										required>
+										<option value="">
+											What did we help you with?
+										</option>
+										<option value="Cooling Systems">
+											Cooling
+										</option>
+										<option value="Heating Systems">
+											Heating
+										</option>
+										<option value="Maintenance & Repair">
+											Maintenance &amp; Repair
+										</option>
+										<option value="Diagnostic Service">
+											Diagnostics
+										</option>
+									</select>
+									<label htmlFor="floatingSelect">
+										Select a Service
+									</label>
+								</div>
+								<div className="form-group">
+									<select
+										className="form-select form-input"
+										name="rating"
+										onChange={onChange}
+										value={rating}
+										aria-label="Your rating"
+										required>
+										<option value="">How did we do?</option>
+										<option value="5">⭐️⭐️⭐️⭐️⭐️</option>
+										<option value="4">⭐️⭐️⭐️⭐️</option>
+										<option value="3">⭐️⭐️⭐️</option>
+										<option value="2">⭐️⭐️</option>
+										<option value="1">⭐️</option>
+									</select>
+								</div>
 							</div>
-							<div class="form-floating ">
-								<select
-									name="service"
-									value={service}
-									onChange={onChange}
-									class="form-select form-input"
-									id="floatingSelect"
-									aria-label="Floating label select example"
-									required>
-									<option defaultValue="selected">
-										What did we help you with?
-									</option>
-									<option value="Cooling Systems">
-										Cooling
-									</option>
-									<option value="Heating Systems">
-										Heating
-									</option>
-									<option value="Maintenance & Repair">
-										Maintenance & Repair
-									</option>
-									<option value="Diagnostic Service">
-										Diagnostics
-									</option>
-								</select>
-								<label for="floatingSelect">
-									Select a Service
-								</label>
-							</div>
-							<div className="form-group">
-								<select
-									className="form-select form-input"
-									name="rating"
-									onChange={onChange}
-									value={rating}
-									required>
-									<option defaultValue="selected">
-										How did we do?
-									</option>
-									<option value="5">⭐️⭐️⭐️⭐️⭐️</option>
-									<option value="4">⭐️⭐️⭐️⭐️</option>
-									<option value="3">⭐️⭐️⭐️</option>
-									<option value="2">⭐️⭐️</option>
-									<option value="1">⭐️</option>
-								</select>
+							<div className="form-group form-floating">
+								<div className="form-floating">
+									<textarea
+										className="form-control form-input review-textarea"
+										name="review"
+										value={review}
+										onChange={onChange}
+										placeholder="Your Message Here ..."
+										id="floatingTextarea"
+										required></textarea>
+									<label htmlFor="floatingTextarea">
+										We appreciate your feedback!
+									</label>
+								</div>
 							</div>
 						</div>
-						<div class="form-group form-floating">
-							<div class="form-floating">
-								<textarea
-									class="form-control form-input review-textarea"
-									name="review"
-									value={review}
-									onChange={onChange}
-									placeholder="Your Message Here ..."
-									id="floatingTextarea"
-									required></textarea>
-								<label for="floatingTextarea">
-									We appreciate your feedback!
-								</label>
-							</div>
+						<div className="d-flex justify-content-center my-5 pb-5">
+							<button type="submit" className="lg-btn">
+								Submit
+							</button>
 						</div>
-					</div>
-					<div className="d-flex justify-content-center my-5 pb-5">
-						<button type="submit" class="lg-btn">
-							Submit
-						</button>
-					</div>
-				</form>
-			</div>
+					</form>
+				</div>
+			)}
 		</div>
 	);
 }

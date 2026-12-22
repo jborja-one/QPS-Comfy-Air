@@ -1,22 +1,11 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
 
 import Button from '../FormElements/Button';
-
-import { logout } from '../../../store/actions/userActions';
 
 import './NavLinks.css';
 
 const NavLinks = () => {
-	const dispatch = useDispatch();
-	const user = useSelector((state) => state.user);
-
-	const onLogout = (e) => {
-		e.preventDefault();
-		dispatch(logout());
-	};
-
 	return (
 		<ul className="nav-links__container">
 			<li>
@@ -45,20 +34,6 @@ const NavLinks = () => {
 				</NavLink>
 			</li>
 
-			{/* <li>
-				{user && user.isAuthenticated ? (
-					<NavLink
-						className="nav-links"
-						onClick={onLogout}
-						to="/admin-login">
-						ADMIN LOGOUT
-					</NavLink>
-				) : (
-					<NavLink className="nav-links" to="/admin-login">
-						ADMIN LOGIN
-					</NavLink>
-				)}
-			</li> */}
 			<li>
 				<Button className="btn" inverse>
 					<p className="bold-text reg-text">Book Now</p>
