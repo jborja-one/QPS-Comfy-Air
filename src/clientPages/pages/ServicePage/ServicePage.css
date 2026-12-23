@@ -1,0 +1,114 @@
+.service-page_header {
+    position: relative;
+    min-height: clamp(360px, 60vh, 700px);
+    overflow: hidden;
+    margin-bottom: var(--space-12, 3rem);
+}
+
+.service-page_header-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.service-page_header-title {
+    position: absolute;
+    bottom: clamp(2rem, 12vh, 8rem);
+    left: clamp(1rem, 10%, 10rem);
+    font-size: clamp(2.4rem, 7vw, 90px);
+    line-height: 1.15;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.service-page_layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    max-width: var(--max-width, 1200px);
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 5vw, 3rem) clamp(3rem, 8vw, 6rem);
+    align-items: start;
+}
+
+.service-page_intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    align-items: start;
+}
+
+.service-page_intro-img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: var(--radius, 12px);
+}
+
+.service-page_content-text {
+    margin-top: var(--space-4, 1rem);
+}
+
+.service-choose-us {
+    margin-top: clamp(2.5rem, 6vw, 100px);
+}
+
+.service-choose-us_title {
+    border-bottom: 6px solid var(--color-accent, #09aeb8);
+    padding-bottom: var(--space-4, 1rem);
+    width: fit-content;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    margin-bottom: var(--space-8, 2rem);
+}
+
+.service-choose-us_content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+}
+
+.service-choose-us_list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6, 1.5rem);
+}
+
+.service-choose-us_item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4, 1rem);
+}
+
+.service-page_check {
+    flex-shrink: 0;
+}
+
+.service-choose-us_img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: var(--radius, 12px);
+}
+
+.service-page_cta {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+@media screen and (max-width: 900px) {
+    .service-page_layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 640px) {
+
+    .service-page_intro,
+    .service-choose-us_content {
+        grid-template-columns: 1fr;
+    }
+}

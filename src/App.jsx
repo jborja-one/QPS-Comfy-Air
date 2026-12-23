@@ -7,6 +7,7 @@ import ServiceCoolingPage from './clientPages/pages/ServiceCoolingPage/ServiceCo
 import ServiceDiagnosticPage from './clientPages/pages/ServiceDiagnosticPage/ServiceDiagnosticPage';
 import ServiceHeatingPage from './clientPages/pages/ServiceHeatingPage/ServiceHeatingPage';
 import ServiceMaintenancePage from './clientPages/pages/ServiceMaintenancePage/ServiceMaintenancePage';
+import ServicePage from './clientPages/pages/ServicePage/ServicePage';
 import ReviewFormPage from './clientPages/pages/ReviewFormPage/ReviewFormPage';
 import ContactPage from './clientPages/pages/ContactPage/ContactPage';
 import Footer from './clientPages/components/Footer/Footer';
@@ -17,10 +18,10 @@ function App() {
 			<Routes>
 				<Route path="/" element={<HomePage />} />
 				<Route path="/about" element={<AboutPage />} />
-				<Route path="/services-cooling" element={<ServiceCoolingPage />} />
-				<Route path="/services-diagnostics" element={<ServiceDiagnosticPage />} />
-				<Route path="/services-heating" element={<ServiceHeatingPage />} />
-				<Route path="/services-maintenance" element={<ServiceMaintenancePage />} />
+				<Route path="/services-cooling" element={<ServicePage serviceKey="cooling" />} />
+				<Route path="/services-heating" element={<ServicePage serviceKey="heating" />} />
+				<Route path="/services-diagnostics" element={<ServicePage serviceKey="diagnostics" />} />
+				<Route path="/services-maintenance" element={<ServicePage serviceKey="maintenance" />} />
 				<Route path="/contact" element={<ContactPage />} />
 				<Route path="/reviews" element={<ReviewFormPage />} />
 				<Route path="*" element={<Navigate to="/" replace />} />
