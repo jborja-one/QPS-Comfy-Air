@@ -3,10 +3,6 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import HomePage from './clientPages/pages/HomePage/HomePage';
 import AboutPage from './clientPages/pages/AboutPage/AboutPage';
-import ServiceCoolingPage from './clientPages/pages/ServiceCoolingPage/ServiceCoolingPage';
-import ServiceDiagnosticPage from './clientPages/pages/ServiceDiagnosticPage/ServiceDiagnosticPage';
-import ServiceHeatingPage from './clientPages/pages/ServiceHeatingPage/ServiceHeatingPage';
-import ServiceMaintenancePage from './clientPages/pages/ServiceMaintenancePage/ServiceMaintenancePage';
 import ServicePage from './clientPages/pages/ServicePage/ServicePage';
 import ReviewFormPage from './clientPages/pages/ReviewFormPage/ReviewFormPage';
 import ContactPage from './clientPages/pages/ContactPage/ContactPage';
