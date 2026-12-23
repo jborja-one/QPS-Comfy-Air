@@ -1,132 +1,99 @@
-.about-page-header{
-    height: 700px;
+.about-page-header {
+    position: relative;
+    min-height: clamp(360px, 60vh, 700px);
     overflow: hidden;
+    margin-bottom: var(--space-12, 3rem);
 }
 
-    .about-us-header_title{
-            top: 54%;
-            left: 10%;
-            font-size: 90px;
-            line-height: 1.2;
-            color: white;
-            text-shadow: rgb(0, 0, 0) 3px 0px 0px, rgb(0, 0, 0) 2.83487px 0.981584px 0px, rgb(0, 0, 0) 2.35766px 1.85511px 0px, rgb(0, 0, 0) 1.62091px 2.52441px 0px, rgb(0, 0, 0) 0.705713px 2.91581px 0px, rgb(0, 0, 0) -0.287171px 2.98622px 0px, rgb(0, 0, 0) -1.24844px 2.72789px 0px, rgb(0, 0, 0) -2.07227px 2.16926px 0px, rgb(0, 0, 0) -2.66798px 1.37182px 0px, rgb(0, 0, 0) -2.96998px 0.42336px 0px, rgb(0, 0, 0) -2.94502px -0.571704px 0px, rgb(0, 0, 0) -2.59586px -1.50383px 0px, rgb(0, 0, 0) -1.96093px -2.27041px 0px, rgb(0, 0, 0) -1.11013px -2.78704px 0px, rgb(0, 0, 0) -0.137119px -2.99686px 0px, rgb(0, 0, 0) 0.850987px -2.87677px 0px, rgb(0, 0, 0) 1.74541px -2.43999px 0px, rgb(0, 0, 0) 2.44769px -1.73459px 0px, rgb(0, 0, 0) 2.88051px -0.838247px 0px;
-    }
-
-.about-page_container{
-    margin-top: 100px;
-    margin-bottom: 200px;
+.about-page-header__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.about-page_richar-photo{
-    width: 500px;
+.about-us-header_title {
+    position: absolute;
+    bottom: clamp(2rem, 12vh, 8rem);
+    left: clamp(1rem, 10%, 10rem);
+    font-size: clamp(2.4rem, 7vw, 90px);
+    line-height: 1.15;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.65);
 }
 
-.about-page_img_content{
-    background-color: #ffd764;
-    width: 225px;
-    height: 215px;
-    top: 73%;
-    left: 30%;
-    padding: 20px;
-    line-height: 1.5;
+.about-page_container {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+    max-width: var(--max-width, 1200px);
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 5vw, 3rem) clamp(3rem, 8vw, 8rem);
 }
 
-    .about-page_img-years{
-        font-size: 65px;
-        /* line-height: 0; */
-    }
-
-    .fa-about{
-        font-size: 40px !important;
-    }
-
-.about-page_content-list{
-    margin-left: 60px;
+.about-page_photo-wrap {
+    position: relative;
 }
 
-.about-page_content-discount{
-    border: 3px dotted #09aeb8;
-    padding: 50px;
-    margin-top: 100px;
+.about-page_richar-photo {
+    width: 100%;
+    max-height: 640px;
+    object-fit: cover;
+    border-radius: var(--radius, 12px);
 }
 
-    .discount-title{
-        font-size: 50px;
-        color: #09aeb8;
-    }
-
-@media screen and (max-width: 480px){
-    .about-page-header {
-        height: auto;
-    }
-
-        .about-us-header_title{
-            top: 33%;
-            font-size:45px
-        }
-
-    .about-page_container{
-        margin-top: 50px !important;
-        margin-bottom: 50px !important;
-    }
-
-    .about-page_content-left{
-        flex-direction: column !important;
-    }
-
-        .about-page_richar-photo{
-            width: 100%;
-            margin-bottom: 80px;
-        }
-
-        .about-page_img_content{
-            top: 34%;
-            left: 53%;
-        }
-
-    .about-page_content-list{
-        margin-left: 0 !important;
-    }
-
-        .about-page_content-discount{
-            margin-top: 50px !important;
-        }
+.about-page_img_content {
+    position: absolute;
+    right: clamp(0.5rem, 4%, 2rem);
+    bottom: clamp(0.5rem, 4%, 2rem);
+    background-color: var(--color-brand, #ffd764);
+    width: clamp(140px, 40%, 225px);
+    padding: var(--space-4, 1rem);
+    text-align: center;
+    line-height: 1.4;
 }
 
-@media screen and (min-width: 481px) and (max-width: 768px){
-    .about-page-header {
-        height: auto;
+.about-page_img-years {
+    font-size: clamp(2.2rem, 5vw, 65px);
+    line-height: 1;
+}
+
+.about-page_intro {
+    margin: var(--space-6, 1.5rem) 0;
+}
+
+.about-page_content-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4, 1rem);
+}
+
+.about-page_content-list-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4, 1rem);
+}
+
+.about-page_check {
+    flex-shrink: 0;
+}
+
+.about-page_content-discount {
+    border: 3px dotted var(--color-accent, #09aeb8);
+    padding: clamp(1.5rem, 5vw, 50px);
+    margin-top: clamp(2rem, 6vw, 100px);
+    text-align: center;
+}
+
+.discount-title {
+    font-size: clamp(2rem, 5vw, 50px);
+    color: var(--color-accent, #09aeb8);
+}
+
+@media screen and (max-width: 768px) {
+    .about-page_container {
+        grid-template-columns: 1fr;
     }
-
-        .about-us-header_title{
-            top: 33%;
-            font-size:70px
-        }
-
-    .about-page_container{
-        margin-top: 50px !important;
-        margin-bottom: 50px !important;
-    }
-
-    .about-page_content-left{
-        flex-direction: column !important;
-    }
-
-        .about-page_richar-photo{
-            width: 100%;
-            margin-bottom: 80px;
-        }
-
-        .about-page_img_content{
-            top:46%;
-            left: 72%;
-        }
-
-    .about-page_content-list{
-        margin-left: 0 !important;
-    }
-
-        .about-page_content-discount{
-            margin-top: 50px !important;
-        }
 }
