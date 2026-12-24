@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import HomePage from './clientPages/pages/HomePage/HomePage';
@@ -7,10 +6,12 @@ import ServicePage from './clientPages/pages/ServicePage/ServicePage';
 import ReviewFormPage from './clientPages/pages/ReviewFormPage/ReviewFormPage';
 import ContactPage from './clientPages/pages/ContactPage/ContactPage';
 import Footer from './clientPages/components/Footer/Footer';
+import ScrollToTop from './shared/components/ScrollToTop';
 
 function App() {
 	return (
 		<BrowserRouter>
+			<ScrollToTop />
 			<Routes>
 				<Route path="/" element={<HomePage />} />
 				<Route path="/about" element={<AboutPage />} />
