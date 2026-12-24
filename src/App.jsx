@@ -7,11 +7,13 @@ import ReviewFormPage from './clientPages/pages/ReviewFormPage/ReviewFormPage';
 import ContactPage from './clientPages/pages/ContactPage/ContactPage';
 import Footer from './clientPages/components/Footer/Footer';
 import ScrollToTop from './shared/components/ScrollToTop';
+import MainNav from './shared/components/Navigation/MainNav';
 
 function App() {
 	return (
 		<BrowserRouter>
 			<ScrollToTop />
+			<MainNav />
 			<Routes>
 				<Route path="/" element={<HomePage />} />
 				<Route path="/about" element={<AboutPage />} />

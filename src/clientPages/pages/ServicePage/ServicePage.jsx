@@ -1,7 +1,5 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 
-import MainNav from '../../../shared/components/Navigation/MainNav';
 import ServiceMenu from '../../components/ServiceMenu/ServiceMenu';
 import InfoCards from '../../components/InfoCards/InfoCards';
 import ServiceHeader from '../../../images/why-choose-us.webp';
@@ -47,9 +45,6 @@ function ServicePage({ serviceKey }) {
                     <br />
                     {service.headerLabel}
                 </h1>
-                <div className="main-nav__container">
-                    <MainNav />
-                </div>
             </header>
 
             <div className="service-page_layout">

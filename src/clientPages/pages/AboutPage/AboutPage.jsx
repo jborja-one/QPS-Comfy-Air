@@ -1,8 +1,5 @@
-import React from 'react';
-
 import WhyChooseUs from '../../components/WhyChooseUs/WhyChooseUs';
 import Services from '../../components/ServiceCards/ServiceCards';
-import MainNav from '../../../shared/components/Navigation/MainNav';
 
 import RicharPhoto from '../../../images/richar-photo.webp';
 import AboutUs from '../../../images/about-us-header.webp';
@@ -45,9 +42,6 @@ const AboutPage = () => {
 					<br />
 					About Us
 				</h1>
-				<div className="main-nav__container">
-					<MainNav />
-				</div>
 			</header>
 
 			<section className="about-page_container">

@@ -4,6 +4,10 @@
     gap: var(--space-6, 1.5rem);
 }
 
+.nav-links__container .btn {
+    padding: 0.6rem 1.4rem;
+}
+
 .nav-links {
     text-decoration: none;
     color: var(--color-accent, #09aeb8);
@@ -33,4 +37,32 @@
         margin-top: var(--space-12, 3rem);
         gap: var(--space-4, 1rem);
     }
+}
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
+    background: #0b3b3f;
+}
+
+.lang-toggle {
+    background: transparent;
+    border: 1.5px solid #ffd764;
+    color: #ffd764;
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.main-navigation__logo img {
+    height: 56px;
+    width: auto;
+    display: block;
 }

@@ -4,6 +4,8 @@ import MainHeader from './MainHeader';
 import NavLinks from './NavLinks';
 import SideDrawer from './SideDrawer';
 import Backdrop from '../UIElements/Backdrop';
+import { Link } from 'react-router-dom';
+import Logo from '../../../images/Logo-nobg.png';
 import './MainNav.css';
 
 const MainNavigation = (props) => {
@@ -27,6 +29,9 @@ const MainNavigation = (props) => {
 			</SideDrawer>
 
 			<MainHeader>
+				<Link to="/" className="main-navigation__logo">
+					<img src={Logo} alt="Comfy Air" />
+				</Link>
 				<button
 					className="main-navigation__menu-btn"
 					onClick={openDrawerHandler}>

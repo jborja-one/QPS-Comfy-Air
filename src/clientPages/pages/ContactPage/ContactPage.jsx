@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 
 import WhyChooseUs from '../../components/WhyChooseUs/WhyChooseUs';
 import InfoCards from '../../components/InfoCards/InfoCards';
-import MainNav from '../../../shared/components/Navigation/MainNav';
 import Button from '../../../shared/components/FormElements/Button';
 
 import ContactHeader from '../../../images/contact-header.webp';
@@ -56,9 +55,6 @@ function ContactPage() {
 				<h1 className="contact-header_title bold-text">
 					Contact Us
 				</h1>
-				<div className="main-nav__container">
-					<MainNav />
-				</div>
 			</header>
 
 			<section className="contact-layout">
