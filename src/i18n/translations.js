@@ -52,6 +52,38 @@ export const translations = {
       discountLine1: 'on all of our services',
       discountLine2: 'when you contact us through our site',
     },
+
+    serviceCards: {
+      title: 'Our Services',
+      coolingTitle: 'Air Conditioning',
+      coolingAlt: 'Air conditioning service',
+      heatingTitle: 'Heating',
+      heatingAlt: 'Heating service',
+      repairsTitle: 'Repairs',
+      repairsAlt: 'HVAC repair service',
+      diagnosticText: 'Full diagnostic and planning for the best service and equipment available for your home or business.',
+      repairText: 'A proper diagnostic is key for a professional repair. Misdiagnosis is often the cause of equipment failures.',
+      banner: 'No Overtime Charges, Monday through Saturday',
+    },
+
+    whyChooseUs: {
+      title: 'Why Choose Us',
+      imgAlt: 'Comfy Air technician servicing a home system',
+      experiencedTitle: '20 Years of Experience',
+      experiencedText: 'Owner-operated by Richar Borja, with two decades of heating and cooling work across Salt Lake County.',
+      affordableTitle: 'Affordable Service Prices',
+      affordableText: 'Quality service at genuine, competitive rates — upfront, flat rate pricing with no surprises.',
+      maintenanceTitle: 'Maintenance Support',
+      maintenanceText: 'When your system goes down, we respond fast — no overtime charges, Monday through Saturday.',
+    },
+
+    heatCold: {
+      coolingLabel: 'Air Conditioning Services',
+      coolingTitle: 'Cool it Down',
+      heatingLabel: 'Heating Services',
+      heatingTitle: 'Heat it Up',
+      logoAlt: 'Comfy Air logo',
+    },
   },
 
   es: {
@@ -106,6 +138,38 @@ export const translations = {
       discountTitle: '10% de descuento',
       discountLine1: 'en todos nuestros servicios',
       discountLine2: 'cuando nos contacta por nuestro sitio web',
+    },
+
+    serviceCards: {
+      title: 'Nuestros Servicios',
+      coolingTitle: 'Aire Acondicionado',
+      coolingAlt: 'Servicio de aire acondicionado',
+      heatingTitle: 'Calefacción',
+      heatingAlt: 'Servicio de calefacción',
+      repairsTitle: 'Reparaciones',
+      repairsAlt: 'Servicio de reparación HVAC',
+      diagnosticText: 'Diagnóstico completo y planificación del mejor servicio y equipo disponible para su hogar o negocio.',
+      repairText: 'Un diagnóstico correcto es clave para una reparación profesional. Los diagnósticos erróneos suelen ser la causa de fallas en el equipo.',
+      banner: 'Sin cargos por horas extra, de lunes a sábado',
+    },
+
+    whyChooseUs: {
+      title: 'Por Qué Elegirnos',
+      imgAlt: 'Técnico de Comfy Air dando servicio a un sistema residencial',
+      experiencedTitle: '20 Años de Experiencia',
+      experiencedText: 'Operado por su dueño, Richar Borja, con dos décadas de trabajo en calefacción y aire acondicionado en el condado de Salt Lake.',
+      affordableTitle: 'Precios Accesibles',
+      affordableText: 'Servicio de calidad a precios genuinos y competitivos — precios claros y fijos, sin sorpresas.',
+      maintenanceTitle: 'Soporte y Mantenimiento',
+      maintenanceText: 'Cuando su sistema falla, respondemos rápido — sin cargos por horas extra, de lunes a sábado.',
+    },
+
+    heatCold: {
+      coolingLabel: 'Servicios de Aire Acondicionado',
+      coolingTitle: 'Enfríelo',
+      heatingLabel: 'Servicios de Calefacción',
+      heatingTitle: 'Caliéntalo',
+      logoAlt: 'Logotipo de Comfy Air',
     },
   },
 };

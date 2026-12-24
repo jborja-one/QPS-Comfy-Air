@@ -4,40 +4,42 @@ import { Link } from 'react-router-dom';
 import AirConditioningPhoto from '../../../images/service-card-air-conditioning.webp';
 import HeatingPhoto from '../../../images/service-card-heating.webp';
 import RepairPhoto from '../../../images/repair-photo.webp';
+import { useLanguage } from '../../../i18n/LanguageContext';
 import './ServiceCards.css';
 
 const services = [
 	{
 		id: 'cooling',
-		title: 'Air Conditioning',
+		titleKey: 'serviceCards.coolingTitle',
 		image: AirConditioningPhoto,
-		alt: 'Air conditioning service',
-		text: 'Full diagnostic and planning for the best service and equipment available for your home or business.',
+		altKey: 'serviceCards.coolingAlt',
+		textKey: 'serviceCards.diagnosticText',
 		to: '/services-cooling',
 	},
 	{
 		id: 'heating',
-		title: 'Heating',
+		titleKey: 'serviceCards.heatingTitle',
 		image: HeatingPhoto,
-		alt: 'Heating service',
-		text: 'Full diagnostic and planning for the best service and equipment available for your home or business.',
+		altKey: 'serviceCards.heatingAlt',
+		textKey: 'serviceCards.diagnosticText',
 		to: '/services-heating',
 	},
 	{
 		id: 'repairs',
-		title: 'Repairs',
+		titleKey: 'serviceCards.repairsTitle',
 		image: RepairPhoto,
-		alt: 'HVAC repair service',
-		text: 'A proper diagnostic is key for a professional repair. Misdiagnosis are often the cause for equipment failures.',
+		altKey: 'serviceCards.repairsAlt',
+		textKey: 'serviceCards.repairText',
 		to: '/services-maintenance',
 	},
 ];
 
 function ServiceCards() {
+	const { t } = useLanguage();
 	return (
 		<section className="service-cards_container">
 			<h2 className="lg-text reg-text text-center service-cards_title">
-				Our Services
+				{t('serviceCards.title')}
 			</h2>
 			<div className="service-card_box">
 				{services.map((service) => (
@@ -45,17 +47,17 @@ function ServiceCards() {
 						<img
 							className="service-card_img"
 							src={service.image}
-							alt={service.alt}
+							alt={t(service.altKey)}
 						/>
 						<div className="service-card_content">
 							<h3 className="lg-text reg-text service-card_title">
-								{service.title}
+								{t(service.titleKey)}
 							</h3>
 							<p className="sm-text light-text service-card_text">
-								{service.text}
+								{t(service.textKey)}
 							</p>
 							<Link className="service-card_btn bold-text" to={service.to}>
-								Learn More
+								{t('aboutSection.learnMore')}
 							</Link>
 						</div>
 					</article>
@@ -63,10 +65,10 @@ function ServiceCards() {
 			</div>
 			<div className="mid-banner">
 				<h2 className="lg-text reg-text text-center">
-					No Overtime Charges, 7 Days a Week
+					{t('serviceCards.banner')}
 				</h2>
 				<Link className="banner-btn bold-text" to="/contact">
-					Get a Free Quote
+					{t('nav.freeQuote')}
 				</Link>
 			</div>
 		</section>

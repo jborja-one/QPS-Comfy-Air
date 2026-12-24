@@ -1,25 +1,14 @@
 import React from 'react';
 
 import ChooseUs from '../../../images/why-choose-us.webp';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 import './WhyChooseUs.css';
 
 const reasons = [
-	{
-		id: 'experienced',
-		title: 'Experienced Team',
-		text: 'We have an extensive team of qualified professionals with a proven track record of rendering quality work.',
-	},
-	{
-		id: 'affordable',
-		title: 'Affordable Service Prices',
-		text: 'As we aim to ensure that the best quality services are available for everyone, all our works are priced at genuine, competitive rates.',
-	},
-	{
-		id: 'maintenance',
-		title: 'Maintenance Support',
-		text: 'When your system goes down, we respond fast — no overtime charges, Monday through Saturday.',
-	},
+	{ id: 'experienced', titleKey: 'whyChooseUs.experiencedTitle', textKey: 'whyChooseUs.experiencedText' },
+	{ id: 'affordable', titleKey: 'whyChooseUs.affordableTitle', textKey: 'whyChooseUs.affordableText' },
+	{ id: 'maintenance', titleKey: 'whyChooseUs.maintenanceTitle', textKey: 'whyChooseUs.maintenanceText' },
 ];
 
 const CheckIcon = () => (
@@ -36,10 +25,11 @@ const CheckIcon = () => (
 );
 
 const WhyChooseUs = () => {
+	const { t } = useLanguage();
 	return (
 		<section className="why-choose-us_container">
 			<h2 className="why-choose-us_title lg-text reg-text">
-				Why Choose Us
+				{t('whyChooseUs.title')}
 			</h2>
 			<div className="why-choose-us_content">
 				<div className="why-choose-us_left">
@@ -47,11 +37,9 @@ const WhyChooseUs = () => {
 						<div className="why-choose-us_item" key={reason.id}>
 							<CheckIcon />
 							<div>
-								<h3 className="md-text reg-text">
-									{reason.title}
-								</h3>
+								<h3 className="md-text reg-text">{t(reason.titleKey)}</h3>
 								<p className="sm-text light-text why-choose-us_text">
-									{reason.text}
+									{t(reason.textKey)}
 								</p>
 							</div>
 						</div>
@@ -60,7 +48,7 @@ const WhyChooseUs = () => {
 				<img
 					className="chooseus-img"
 					src={ChooseUs}
-					alt="Comfy Air technician servicing a home system"
+					alt={t('whyChooseUs.imgAlt')}
 				/>
 			</div>
 		</section>
