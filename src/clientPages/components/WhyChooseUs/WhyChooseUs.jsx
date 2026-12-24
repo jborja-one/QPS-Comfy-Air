@@ -18,7 +18,7 @@ const reasons = [
 	{
 		id: 'maintenance',
 		title: 'Maintenance Support',
-		text: 'Through our 24 hours functionality and free helpline, we ensure our presence whenever our customers are in need.',
+		text: 'When your system goes down, we respond fast — no overtime charges, Monday through Saturday.',
 	},
 ];
 

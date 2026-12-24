@@ -13,8 +13,8 @@ const promises = [
 	'Unmatched performance, satisfaction service guarantees',
 	'Home protection through our shoe covers and mats',
 	'Upfront, flat rate pricing — no overtime charges',
-	'24 / 7 availability for all emergency services',
-	'Fixed right promise — done right or it’s free',
+	'Fast response across Salt Lake County',
+	'Fixed right promise — done right guaranteed',
 	'Clear communication and updates on service arrival',
 ];
 
@@ -89,7 +89,8 @@ const AboutPage = () => {
 							10% off
 						</h2>
 						<p className="discount-text md-text light-text">
-							on all of our services
+							on all of our services <br />
+							when you contact us through our site
 						</p>
 					</div>
 				</div>

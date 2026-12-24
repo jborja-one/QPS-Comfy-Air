@@ -23,7 +23,7 @@ const AboutSection = () => {
 					At ComfyAir we pride ourselves in our experience and
 					abilities to take care of the needs and wants of every
 					single of our customers. We have been operating in Salt
-					Lake City for almost 20 years now and loving it!
+					Lake County for almost 20 years now and loving it!
 				</p>
 				<Button className="md-btn bold-text" to="/about">
 					Learn More
