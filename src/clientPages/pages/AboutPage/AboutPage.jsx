@@ -1,19 +1,10 @@
 import WhyChooseUs from '../../components/WhyChooseUs/WhyChooseUs';
 import Services from '../../components/ServiceCards/ServiceCards';
-
 import RicharPhoto from '../../../images/richar-photo.webp';
 import AboutUs from '../../../images/about-us-header.webp';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 import './AboutPage.css';
-
-const promises = [
-	'Unmatched performance, satisfaction service guarantees',
-	'Home protection through our shoe covers and mats',
-	'Upfront, flat rate pricing — no overtime charges',
-	'Fast response across Salt Lake County',
-	'Fixed right promise — done right guaranteed',
-	'Clear communication and updates on service arrival',
-];
 
 const CheckIcon = () => (
 	<svg
@@ -29,18 +20,20 @@ const CheckIcon = () => (
 );
 
 const AboutPage = () => {
+	const { t } = useLanguage();
+	const promises = t('aboutPage.promises');
 	return (
 		<>
 			<header className="about-page-header" id="about-page-header">
 				<img
 					className="about-page-header__img"
 					src={AboutUs}
-					alt="Comfy Air heating and cooling service"
+					alt={t('aboutPage.headerAlt')}
 				/>
 				<h1 className="about-us-header_title bold-text">
-					A bit
+					{t('aboutPage.title1')}
 					<br />
-					About Us
+					{t('aboutPage.title2')}
 				</h1>
 			</header>
 
@@ -49,24 +42,23 @@ const AboutPage = () => {
 					<img
 						className="about-page_richar-photo"
 						src={RicharPhoto}
-						alt="Richar Borja, owner of Comfy Air"
+						alt={t('aboutPage.photoAlt')}
 					/>
 					<div className="about-page_img_content">
 						<p className="about-page_img-text reg-text md-text">
 							<span className="about-page_img-years">20</span>
 							<br />
-							years
+							{t('aboutPage.years')}
 							<br />
-							experience
+							{t('aboutPage.experience')}
 						</p>
 					</div>
 				</div>
 
 				<div className="about-page_content-right">
-					<h2 className="lg-text bold-text">Welcome</h2>
+					<h2 className="lg-text bold-text">{t('aboutSection.title')}</h2>
 					<p className="md-text reg-text about-page_intro">
-						We are trusted source of ac and heating maintenance
-						repairs company
+						{t('aboutSection.subtitle')}
 					</p>
 					<ul className="about-page_content-list">
 						{promises.map((promise) => (
@@ -80,11 +72,11 @@ const AboutPage = () => {
 					</ul>
 					<div className="about-page_content-discount">
 						<h2 className="discount-title lg-text reg-text">
-							10% off
+							{t('aboutPage.discountTitle')}
 						</h2>
 						<p className="discount-text md-text light-text">
-							on all of our services <br />
-							when you contact us through our site
+							{t('aboutPage.discountLine1')} <br />
+							{t('aboutPage.discountLine2')}
 						</p>
 					</div>
 				</div>

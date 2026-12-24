@@ -10,9 +10,11 @@ import Home_img from '../../../images/home-img.webp';
 
 import './HomePage.css';
 import HeatColdBar from '../../components/HeatColdBar/HeatColdBar';
+import { useLanguage } from '../../../i18n/LanguageContext';
 import Reviews from '../Reviews/Reviews';
 
 const HomePage = () => {
+	const { t } = useLanguage();
 	return (
 		<div>
 			<div className="">
@@ -20,14 +22,14 @@ const HomePage = () => {
 					<img
 						className="home-hero-img"
 						src={Home_img}
-						alt="Comfy Air heating and cooling installation"
+						alt={t('home.heroAlt')}
 					/>
 					<h2 className="home-header_title position-absolute bold-text">
-						Installation <br></br> Services & <br></br> Repair
+						{t('home.heroTitle1')} <br /> {t('home.heroTitle2')} <br /> {t('home.heroTitle3')}
 					</h2>
 					<div className="header-btn_container position-absolute">
 						<Button className="btn" to="/contact">
-							<p className="bold-text">Get a Free Quote</p>
+							<p className="bold-text">{t('nav.freeQuote')}</p>
 						</Button>
 					</div>
 				</div>
