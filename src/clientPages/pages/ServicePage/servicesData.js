@@ -1,7 +1,7 @@
-import CoolingImg from '../../../images/services-ac.jpeg';
-import HeatingImg from '../../../images/services-heating.jpeg';
-import DiagnosticsImg from '../../../images/services-diagnostics.jpeg';
-import MaintenanceImg from '../../../images/services-maintenance.jpeg';
+import CoolingImg from '../../../images/services-ac.webp';
+import HeatingImg from '../../../images/services-heating.webp';
+import DiagnosticsImg from '../../../images/services-diagnostics.webp';
+import MaintenanceImg from '../../../images/services-maintenance.webp';
 
 export const servicesData = {
     cooling: {

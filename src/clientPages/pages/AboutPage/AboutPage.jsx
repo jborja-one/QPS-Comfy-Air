@@ -4,8 +4,8 @@ import WhyChooseUs from '../../components/WhyChooseUs/WhyChooseUs';
 import Services from '../../components/ServiceCards/ServiceCards';
 import MainNav from '../../../shared/components/Navigation/MainNav';
 
-import RicharPhoto from '../../../images/richar-photo.jpeg';
-import AboutUs from '../../../images/about-us-header.jpeg';
+import RicharPhoto from '../../../images/richar-photo.webp';
+import AboutUs from '../../../images/about-us-header.webp';
 
 import './AboutPage.css';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 
 import Button from '../../../shared/components/FormElements/Button';
-import Home_about from '../../../images/home-page-about.jpeg';
+import Home_about from '../../../images/home-page-about.webp';
 
 import './AboutSection.css';
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import User from '../../../images/user.jpeg';
+import User from '../../../images/user.webp';
 
 import './ServiceMenu.css';
 

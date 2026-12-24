@@ -8,7 +8,7 @@ import Services from '../../components/ServiceCards/ServiceCards';
 import WhyChooseUs from '../../components/WhyChooseUs/WhyChooseUs';
 import Footer from '../../components/Footer/Footer';
 
-import Home_img from '../../../images/home-img.jpeg';
+import Home_img from '../../../images/home-img.webp';
 
 import './HomePage.css';
 import HeatColdBar from '../../components/HeatColdBar/HeatColdBar';

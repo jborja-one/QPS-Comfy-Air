@@ -5,8 +5,8 @@ import InfoCards from '../../components/InfoCards/InfoCards';
 import MainNav from '../../../shared/components/Navigation/MainNav';
 import Button from '../../../shared/components/FormElements/Button';
 
-import ContactHeader from '../../../images/contact-header.jpeg';
-import User from '../../../images/user.jpeg';
+import ContactHeader from '../../../images/contact-header.webp';
+import User from '../../../images/user.webp';
 import './ContactPage.css';
 
 // Richar's email for quote requests. The product quote-form embed

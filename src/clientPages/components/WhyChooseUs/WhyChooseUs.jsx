@@ -1,6 +1,6 @@
 import React from 'react';
 
-import ChooseUs from '../../../images/why-choose-us.jpeg';
+import ChooseUs from '../../../images/why-choose-us.webp';
 
 import './WhyChooseUs.css';
 

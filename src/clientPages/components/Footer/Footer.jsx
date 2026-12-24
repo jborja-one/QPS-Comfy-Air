@@ -1,6 +1,5 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import FooterBg from '../../../images/footer-bghd-img.png';
+import FooterBg from '../../../images/footer-bghd-img.webp';
 import Logo from '../../../images/Logo-nobg.png';
 
 import './Footer.css';

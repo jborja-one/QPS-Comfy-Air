@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import MainNav from '../../../shared/components/Navigation/MainNav';
 import ServiceMenu from '../../components/ServiceMenu/ServiceMenu';
 import InfoCards from '../../components/InfoCards/InfoCards';
-import ServiceHeader from '../../../images/why-choose-us.jpeg';
-import ChooseUs from '../../../images/why-choose-us.jpeg';
+import ServiceHeader from '../../../images/why-choose-us.webp';
+import ChooseUs from '../../../images/why-choose-us.webp';
 import { servicesData } from './servicesData';
 
 import './ServicePage.css';

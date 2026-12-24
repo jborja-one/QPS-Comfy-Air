@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-import AirConditioningPhoto from '../../../images/service-card-air-conditioning.jpeg';
-import HeatingPhoto from '../../../images/service-card-heating.jpeg';
-import RepairPhoto from '../../../images/repair-photo.jpeg';
+import AirConditioningPhoto from '../../../images/service-card-air-conditioning.webp';
+import HeatingPhoto from '../../../images/service-card-heating.webp';
+import RepairPhoto from '../../../images/repair-photo.webp';
 import './ServiceCards.css';
 
 const services = [
