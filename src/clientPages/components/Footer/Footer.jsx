@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import FooterBg from '../../../images/footer-bghd-img.webp';
 import Logo from '../../../images/Logo-nobg.png';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 import './Footer.css';
 
 const Footer = () => {
+	const { t } = useLanguage();
 	return (
 		<footer className="footer-container container-fluid position-relative">
 			<div className="footer-img_container d-flex justify-content-center position-relative">
@@ -22,11 +24,11 @@ const Footer = () => {
 						<img
 							className="footer-logo img-fluid"
 							src={Logo}
-							alt="Comfy Air"
+							alt={t('heatCold.logoAlt')}
 						/>
 						<h2 className="lg-text reg-text mb-5">
-							Installation Services &amp; <br />
-							Repair
+							{t('footer.tagline1')} <br />
+							{t('footer.tagline2')}
 						</h2>
 						<div className="d-flex my-3">
 							<svg
@@ -40,10 +42,8 @@ const Footer = () => {
 								<path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-657-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z" />
 							</svg>
 							<h4 className="footer-email md-text reg-text ms-3">
-								Email:{' '}
-								<a href="mailto:comfyair@gmail.com">
-									comfyair@gmail.com
-								</a>
+								{t('footer.email')}:{' '}
+								<a href="mailto:comfyair@gmail.com">comfyair@gmail.com</a>
 							</h4>
 						</div>
 						<div className="d-flex my-3">
@@ -61,40 +61,35 @@ const Footer = () => {
 								/>
 							</svg>
 							<h4 className="footer-phone md-text reg-text ms-3 mt-3">
-								Phone:{' '}
+								{t('footer.phone')}:{' '}
 								<a href="tel:+18016886619">(801) 688-6619</a>
 							</h4>
 						</div>
+						<p className="md-text reg-text">{t('footer.hours')}</p>
 					</div>
 					<div className="footer-content_right col mt-5">
-						<h2 className="lg-text reg-text">Quick Links</h2>
+						<h2 className="lg-text reg-text">{t('footer.quickLinks')}</h2>
 						<div className="d-flex w-100 justify-content-end">
 							<div className="d-flex my-3">
 								<ul className="footer-ul">
 									<li>
 										<Link className="footer-links" to="/">
-											Home
+											{t('nav.home')}
 										</Link>
 									</li>
 									<li>
-										<Link
-											className="footer-links"
-											to="/about">
-											About
+										<Link className="footer-links" to="/about">
+											{t('nav.about')}
 										</Link>
 									</li>
 									<li>
-										<Link
-											className="footer-links"
-											to="/services-cooling">
-											Services
+										<Link className="footer-links" to="/services-cooling">
+											{t('nav.services')}
 										</Link>
 									</li>
 									<li>
-										<Link
-											className="footer-links"
-											to="/contact">
-											Contact Us
+										<Link className="footer-links" to="/contact">
+											{t('nav.contact')}
 										</Link>
 									</li>
 								</ul>
@@ -102,31 +97,23 @@ const Footer = () => {
 							<div className="d-flex my-3">
 								<ul className="footer-ul">
 									<li>
-										<Link
-											className="footer-links"
-											to="/services-cooling">
-											Cooling Services
+										<Link className="footer-links" to="/services-cooling">
+											{t('services.coolingTitle')}
 										</Link>
 									</li>
 									<li>
-										<Link
-											className="footer-links"
-											to="/services-heating">
-											Heating Services
+										<Link className="footer-links" to="/services-heating">
+											{t('services.heatingTitle')}
 										</Link>
 									</li>
 									<li>
-										<Link
-											className="footer-links"
-											to="/services-maintenance">
-											Maintenance &amp; Repair
+										<Link className="footer-links" to="/services-maintenance">
+											{t('services.maintenanceTitle')}
 										</Link>
 									</li>
 									<li>
-										<Link
-											className="footer-links"
-											to="/services-diagnostics">
-											Diagnostic Services
+										<Link className="footer-links" to="/services-diagnostics">
+											{t('services.diagnosticsTitle')}
 										</Link>
 									</li>
 								</ul>

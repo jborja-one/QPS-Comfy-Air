@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import WhyChooseUs from '../../components/WhyChooseUs/WhyChooseUs';
 import InfoCards from '../../components/InfoCards/InfoCards';
 import Button from '../../../shared/components/FormElements/Button';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 import ContactHeader from '../../../images/contact-header.webp';
 import User from '../../../images/user.webp';
@@ -13,6 +14,7 @@ import './ContactPage.css';
 const BUSINESS_EMAIL = 'richarborja@gmail.com';
 
 function ContactPage() {
+	const { t } = useLanguage();
 	const [formMessage, setFormMessage] = useState({
 		fullName: '',
 		phoneNumber: '',
@@ -35,13 +37,13 @@ function ContactPage() {
 		e.preventDefault();
 
 		const subject = encodeURIComponent(
-			`Quote request: ${service} — ${fullName}`
+			`Quote request: ${service} - ${fullName}`
 		);
 		const body = encodeURIComponent(
 			`Name: ${fullName}\nPhone: ${phoneNumber}\nEmail: ${email}\nService: ${service}\n\n${message}`
 		);
 		window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
-		setNotice('Opening your email app to send the request…');
+		setNotice(t('contact.notice'));
 	};
 
 	return (
@@ -50,42 +52,34 @@ function ContactPage() {
 				<img
 					className="contact-header__img"
 					src={ContactHeader}
-					alt="Comfy Air technician at work"
+					alt={t('contact.headerAlt')}
 				/>
-				<h1 className="contact-header_title bold-text">
-					Contact Us
-				</h1>
+				<h1 className="contact-header_title bold-text">{t('contact.title')}</h1>
 			</header>
 
 			<section className="contact-layout">
 				<div className="contact-intro">
-					<h2 className="lg-text reg-text">
-						Let us help you make the right decision
-					</h2>
+					<h2 className="lg-text reg-text">{t('contact.introTitle')}</h2>
 					<p className="md-text light-text contact-intro__text">
-						We offer installation services for A/C and heating
-						systems, as well as repairs and diagnostic services.
-						We are here to help you with any questions you may
-						have.
+						{t('contact.introText')}
 					</p>
 					<div className="contact-user">
 						<img
 							className="contact-user__img"
 							src={User}
-							alt="Richar Borja, owner of Comfy Air"
+							alt={t('aboutPage.photoAlt')}
 						/>
 						<h3 className="md-text reg-text">Richar Borja</h3>
-						<p className="sm-text reg-text">Owner</p>
+						<p className="sm-text reg-text">{t('contact.owner')}</p>
 					</div>
 				</div>
 
 				<div className="contact-form-wrap">
 					<h2 className="lg-text reg-text text-center">
-						Get a Free Quote
+						{t('nav.freeQuote')}
 					</h2>
 					<p className="md-text light-text text-center contact-form__subtitle">
-						To request a service call please fill out the form
-						below
+						{t('contact.formSubtitle')}
 					</p>
 					<form onSubmit={handleSubmit}>
 						<div className="contact-form__row">
@@ -97,12 +91,10 @@ function ContactPage() {
 									onChange={handleChange}
 									className="form-control form-input"
 									id="floatingInput"
-									placeholder="Full Name"
+									placeholder={t('contact.fullName')}
 									required
 								/>
-								<label htmlFor="floatingInput">
-									Full Name
-								</label>
+								<label htmlFor="floatingInput">{t('contact.fullName')}</label>
 							</div>
 							<div className="form-floating">
 								<input
@@ -112,12 +104,10 @@ function ContactPage() {
 									onChange={handleChange}
 									className="form-control form-input"
 									id="floatingPhone"
-									placeholder="Enter Your Phone Number"
+									placeholder={t('contact.phonePlaceholder')}
 									required
 								/>
-								<label htmlFor="floatingPhone">
-									Phone Number
-								</label>
+								<label htmlFor="floatingPhone">{t('contact.phone')}</label>
 							</div>
 						</div>
 						<div className="contact-form__row">
@@ -129,12 +119,10 @@ function ContactPage() {
 									onChange={handleChange}
 									className="form-control form-input"
 									id="floatingEmail"
-									placeholder="Email"
+									placeholder={t('contact.email')}
 									required
 								/>
-								<label htmlFor="floatingEmail">
-									Email Address
-								</label>
+								<label htmlFor="floatingEmail">{t('contact.email')}</label>
 							</div>
 							<div className="form-floating">
 								<select
@@ -143,22 +131,16 @@ function ContactPage() {
 									onChange={handleChange}
 									className="form-control form-input"
 									id="floatingSelect"
-									aria-label="Select a service"
+									aria-label={t('contact.selectService')}
 									required>
-									<option value="">
-										What do you need help with?
-									</option>
-									<option value="cooling">Cooling</option>
-									<option value="heating">Heating</option>
-									<option value="maintenance">
-										Maintenance &amp; Repair
-									</option>
-									<option value="diagnostic">
-										Diagnostics
-									</option>
+									<option value="">{t('contact.needHelp')}</option>
+									<option value="cooling">{t('contact.cooling')}</option>
+									<option value="heating">{t('contact.heating')}</option>
+									<option value="maintenance">{t('contact.maintenance')}</option>
+									<option value="diagnostic">{t('contact.diagnostics')}</option>
 								</select>
 								<label htmlFor="floatingSelect">
-									Select a Service
+									{t('contact.selectService')}
 								</label>
 							</div>
 						</div>
@@ -168,12 +150,10 @@ function ContactPage() {
 								name="message"
 								value={message}
 								onChange={handleChange}
-								placeholder="Your Message Here ..."
+								placeholder={t('contact.messagePlaceholder')}
 								id="floatingTextarea"
 								required></textarea>
-							<label htmlFor="floatingTextarea">
-								How can we help? ...
-							</label>
+							<label htmlFor="floatingTextarea">{t('contact.howHelp')}</label>
 						</div>
 						{notice && (
 							<p className="contact-form__notice" role="status">
@@ -182,7 +162,7 @@ function ContactPage() {
 						)}
 						<div className="contact-form__submit">
 							<Button className="md-btn" type="submit">
-								Submit
+								{t('contact.submit')}
 							</Button>
 						</div>
 					</form>

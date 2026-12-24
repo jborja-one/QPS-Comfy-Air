@@ -5,14 +5,15 @@ import InfoCards from '../../components/InfoCards/InfoCards';
 import ServiceHeader from '../../../images/why-choose-us.webp';
 import ChooseUs from '../../../images/why-choose-us.webp';
 import { servicesData } from './servicesData';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 import './ServicePage.css';
 
-const reasons = [
-    'Experienced Team',
-    'Affordable Service Prices',
-    'Maintenance Support',
-    'Quality Brands',
+const reasonKeys = [
+    'whyChooseUs.experiencedTitle',
+    'whyChooseUs.affordableTitle',
+    'whyChooseUs.maintenanceTitle',
+    'services.qualityBrands',
 ];
 
 const CheckIcon = () => (
@@ -29,6 +30,7 @@ const CheckIcon = () => (
 );
 
 function ServicePage({ serviceKey }) {
+    const { t } = useLanguage();
     const service = servicesData[serviceKey];
 
     return (
@@ -41,9 +43,9 @@ function ServicePage({ serviceKey }) {
                     aria-hidden="true"
                 />
                 <h1 className="service-page_header-title bold-text">
-                    Our Services
+                    {t('serviceCards.title')}
                     <br />
-                    {service.headerLabel}
+                    {t(service.headerKey)}
                 </h1>
             </header>
 
@@ -56,46 +58,42 @@ function ServicePage({ serviceKey }) {
                         <img
                             className="service-page_intro-img"
                             src={service.image}
-                            alt={service.alt}
+                            alt={t(service.altKey)}
                         />
                         <div>
                             <h2 className="service-page_content-title reg-text">
-                                {service.title}
+                                {t(service.titleKey)}
                             </h2>
                             <p className="sm-text light-text service-page_content-text">
-                                {service.text}
+                                {t(service.textKey)}
                             </p>
                         </div>
                     </div>
 
                     <section className="service-choose-us">
                         <h2 className="service-choose-us_title reg-text">
-                            Why Choose Us
+                            {t('whyChooseUs.title')}
                         </h2>
                         <div className="service-choose-us_content">
                             <ul className="service-choose-us_list">
-                                {reasons.map((reason) => (
-                                    <li
-                                        className="service-choose-us_item"
-                                        key={reason}>
+                                {reasonKeys.map((reasonKey) => (
+                                    <li className="service-choose-us_item" key={reasonKey}>
                                         <CheckIcon />
-                                        <h3 className="md-text reg-text">
-                                            {reason}
-                                        </h3>
+                                        <h3 className="md-text reg-text">{t(reasonKey)}</h3>
                                     </li>
                                 ))}
                             </ul>
                             <img
                                 className="service-choose-us_img"
                                 src={ChooseUs}
-                                alt="Comfy Air technician at work"
+                                alt={t('contact.headerAlt')}
                             />
                         </div>
                     </section>
 
                     <div className="service-page_cta">
                         <Link className="lg-btn bold-text" to="/contact">
-                            Get a Free Quote
+                            {t('nav.freeQuote')}
                         </Link>
                     </div>
                 </main>

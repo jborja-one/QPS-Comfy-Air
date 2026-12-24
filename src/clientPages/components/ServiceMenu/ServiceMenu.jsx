@@ -1,20 +1,22 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import User from '../../../images/user.webp';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 import './ServiceMenu.css';
 
 const menuItems = [
-	{ to: '/services-cooling', label: 'COOLING SERVICES' },
-	{ to: '/services-heating', label: 'HEATING SERVICES' },
-	{ to: '/services-maintenance', label: 'MAINTENANCE & REPAIR' },
-	{ to: '/services-diagnostics', label: 'DIAGNOSTICS' },
+	{ to: '/services-cooling', labelKey: 'services.coolingTitle' },
+	{ to: '/services-heating', labelKey: 'services.heatingTitle' },
+	{ to: '/services-maintenance', labelKey: 'services.maintenanceTitle' },
+	{ to: '/services-diagnostics', labelKey: 'services.diagnosticsTitle' },
 ];
 
 function ServicesMenu() {
+	const { t } = useLanguage();
 	return (
 		<div className="services-menu">
-			<nav className="menu-container" aria-label="Services">
+			<nav className="menu-container" aria-label={t('nav.services')}>
 				{menuItems.map((item) => (
 					<NavLink
 						key={item.to}
@@ -24,7 +26,7 @@ function ServicesMenu() {
 								: 'services-menu_links'
 						}
 						to={item.to}>
-						<span>{item.label}</span>
+						<span>{t(item.labelKey)}</span>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="16"
@@ -45,9 +47,9 @@ function ServicesMenu() {
 				))}
 			</nav>
 			<div className="services-menu_img">
-				<img src={User} alt="Richar Borja, owner of Comfy Air" />
+				<img src={User} alt={t('aboutPage.photoAlt')} />
 				<h2 className="md-text reg-text">Richar Borja</h2>
-				<p className="sm-text reg-text">Owner</p>
+				<p className="sm-text reg-text">{t('contact.owner')}</p>
 			</div>
 		</div>
 	);

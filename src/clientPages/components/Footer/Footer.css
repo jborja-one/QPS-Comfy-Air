@@ -55,12 +55,19 @@
     color: var(--color-accent, #09aeb8);
 }
 
-/* Desktop: content overlays the background image, as originally designed */
+/* Desktop: bg image centered behind, content in normal flow */
 @media screen and (min-width: 769px) {
-    .footer-content_container {
-        position: absolute;
-        top: 20%;
-        left: 0;
+    .footer-container .footer-img_container {
+        position: absolute !important;
+        inset: 0;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .footer-img_container img {
+        width: min(28%, 340px);
+        opacity: 0.9;
     }
 }
 
@@ -96,5 +103,27 @@
 
     .footer-ul li a {
         margin-left: 0;
+    }
+}
+
+/* Link columns: breathing room, Spanish labels are longer */
+.footer-content_right .d-flex.w-100 {
+    gap: clamp(1.5rem, 4vw, 4rem);
+    justify-content: flex-end;
+}
+
+.footer-ul {
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.footer-ul li a {
+    white-space: nowrap;
+}
+
+@media screen and (max-width: 768px) {
+    .footer-content_right .d-flex.w-100 {
+        justify-content: center;
+        flex-wrap: wrap;
     }
 }
