@@ -67,7 +67,7 @@ function ServiceCards() {
 				<h2 className="lg-text reg-text text-center">
 					{t('serviceCards.banner')}
 				</h2>
-				<Link className="banner-btn bold-text" to="/contact">
+				<Link className="banner-btn bold-text" to="/contact#quote">
 					{t('nav.freeQuote')}
 				</Link>
 			</div>
@@ -76,3 +76,4 @@ function ServiceCards() {
 }
 
 export default ServiceCards;
+

@@ -8,6 +8,7 @@ import ContactPage from './clientPages/pages/ContactPage/ContactPage';
 import Footer from './clientPages/components/Footer/Footer';
 import ScrollToTop from './shared/components/ScrollToTop';
 import MainNav from './shared/components/Navigation/MainNav';
+import CallBar from './clientPages/components/CallBar/CallBar';
 
 function App() {
 	return (
@@ -26,6 +27,7 @@ function App() {
 				<Route path="*" element={<Navigate to="/" replace />} />
 			</Routes>
 			<Footer />
+			<CallBar />
 		</BrowserRouter>
 	);
 }

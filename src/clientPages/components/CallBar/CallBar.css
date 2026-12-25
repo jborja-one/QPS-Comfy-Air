@@ -1,0 +1,37 @@
+.call-bar {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .call-bar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 200;
+        box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .call-bar a {
+        flex: 1;
+        text-align: center;
+        padding: 1rem 0.5rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .call-bar__call {
+        background: #09aeb8;
+        color: #fff;
+    }
+
+    .call-bar__quote {
+        background: #ffd764;
+        color: #0b3b3f;
+    }
+
+    body {
+        padding-bottom: 56px;
+    }
+}

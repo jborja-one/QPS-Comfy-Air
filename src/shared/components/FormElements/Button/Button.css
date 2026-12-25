@@ -1,4 +1,4 @@
-.btn{
+.btn {
 	font-family: 'kumbh Sans', sans-serif;
 	font-size: 21px;
 	padding: 30px 45px;
@@ -8,24 +8,47 @@
 	text-decoration: none;
 }
 
-	.btn:hover{
-		color: white;
-		background-color: #09aeb8;
-		text-decoration: none;
-	}
-
-.btn--inverse{
-    font-family: 'kumbh Sans', sans-serif;
-    font-size: 21px;
-    padding: 30px 45px;
-    border: none;
-    background-color: #09aeb8;
-    color: white;
-    text-decoration: none;
+.btn:hover {
+	color: white;
+	background-color: #09aeb8;
+	text-decoration: none;
 }
 
-    .btn--inverse:hover{
-        color: black;
-        background-color: #ffd764;
-        text-decoration: none;
+.btn--inverse {
+	font-family: 'kumbh Sans', sans-serif;
+	font-size: 21px;
+	padding: 30px 45px;
+	border: none;
+	background-color: #09aeb8;
+	color: white;
+	text-decoration: none;
+}
+
+.btn--inverse:hover {
+	color: black;
+	background-color: #ffd764;
+	text-decoration: none;
+}
+
+.btn,
+.btn--inverse {
+	display: inline-block;
+	border-radius: 999px;
+}
+
+.btn:focus,
+.btn:active,
+.btn--inverse:focus,
+.btn--inverse:active {
+	background-color: #ffd764;
+	color: black;
+	box-shadow: none;
+	outline: 2px solid #09aeb8;
+	outline-offset: 2px;
+}
+
+.btn--inverse:focus,
+.btn--inverse:active {
+	background-color: #09aeb8;
+	color: white;
 }

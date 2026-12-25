@@ -136,6 +136,33 @@ export const translations = {
       quickLinks: 'Quick Links',
       hours: 'Mon–Sat 8 AM – 6 PM · Salt Lake County',
     },
+
+    review: {
+      homeLabel: 'Comfy Air home',
+      thankYou: 'Thank You!',
+      forWorking: 'for working with us',
+      loveHear: 'We always love to hear from you',
+      tellUs: 'Tell us how we did...',
+      submitted: 'Thank you! Your email app should open to send your review - just press send there.',
+      helpedWith: 'What did we help you with?',
+      yourRating: 'Your Rating',
+      howDid: 'How did we do?',
+      stars5: '5 stars - Excellent',
+      stars4: '4 stars - Great',
+      stars3: '3 stars - Okay',
+      stars2: '2 stars - Poor',
+      star1: '1 star - Bad',
+      feedback: 'We appreciate your feedback!',
+    },
+
+    reviews: {
+      title: 'What Our Customers Have to Say',
+      rating: '4.7 out of 5 stars from 16 Google reviews',
+      read: 'Read our Google reviews',
+      leave: 'Leave a review',
+    },
+
+    callBar: { call: 'Call Now', quote: 'Free Quote' },
   },
 
   es: {
@@ -275,5 +302,32 @@ export const translations = {
       quickLinks: 'Enlaces Rápidos',
       hours: 'Lun–Sáb 8 AM – 6 PM · Condado de Salt Lake',
     },
+
+    review: {
+      homeLabel: 'Inicio de Comfy Air',
+      thankYou: '¡Gracias!',
+      forWorking: 'por trabajar con nosotros',
+      loveHear: 'Siempre nos encanta saber de usted',
+      tellUs: 'Cuéntenos cómo lo hicimos...',
+      submitted: '¡Gracias! Su aplicación de correo debería abrirse para enviar su reseña - solo presione enviar allí.',
+      helpedWith: '¿En qué le ayudamos?',
+      yourRating: 'Su Calificación',
+      howDid: '¿Cómo lo hicimos?',
+      stars5: '5 estrellas - Excelente',
+      stars4: '4 estrellas - Muy bien',
+      stars3: '3 estrellas - Bien',
+      stars2: '2 estrellas - Mal',
+      star1: '1 estrella - Muy mal',
+      feedback: '¡Apreciamos sus comentarios!',
+    },
+
+    reviews: {
+      title: 'Lo Que Dicen Nuestros Clientes',
+      rating: '4.7 de 5 estrellas en 16 reseñas de Google',
+      read: 'Lea nuestras reseñas en Google',
+      leave: 'Dejar una reseña',
+    },
+
+    callBar: { call: 'Llame Ahora', quote: 'Cotización Gratis' },
   },
 };

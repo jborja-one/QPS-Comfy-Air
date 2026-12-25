@@ -28,7 +28,7 @@ const HomePage = () => {
 						{t('home.heroTitle1')} <br /> {t('home.heroTitle2')} <br /> {t('home.heroTitle3')}
 					</h2>
 					<div className="header-btn_container position-absolute">
-						<Button className="btn" to="/contact">
+						<Button className="btn" to="/contact#quote">
 							<p className="bold-text">{t('nav.freeQuote')}</p>
 						</Button>
 					</div>
@@ -39,9 +39,11 @@ const HomePage = () => {
 			<Services />
 			<WhyChooseUs />
 			<HeatColdBar />
-			{/* <Reviews /> */}
+			<Reviews />
 		</div>
 	);
 };
 
 export default HomePage;
+
+

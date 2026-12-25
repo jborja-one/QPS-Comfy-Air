@@ -4,13 +4,19 @@ import { Link } from 'react-router-dom';
 import './Button.css';
 
 const Button = (props) => {
+	const classes = [
+		'btn',
+		props.inverse ? 'btn--inverse' : '',
+		`btn-${props.size || 'default'}`,
+		props.danger ? 'btn--danger' : '',
+		props.className || '',
+	]
+		.filter(Boolean)
+		.join(' ');
+
 	if (props.href) {
 		return (
-			<a
-				className={`btn ${props.inverse && 'btn--inverse'} btn-${
-					props.size || 'default'
-				} ${props.danger && 'btn--danger'}`}
-				href={props.href}>
+			<a className={classes} href={props.href} onClick={props.onClick}>
 				{props.children}
 			</a>
 		);
@@ -18,20 +24,18 @@ const Button = (props) => {
 
 	if (props.to) {
 		return (
-			<Link
-				className={`btn ${props.inverse && 'btn--inverse'} btn-${
-					props.size || 'default'
-				} ${props.danger && 'btn--danger'}`}
-				to={props.to}>
+			<Link className={classes} to={props.to} onClick={props.onClick}>
 				{props.children}
 			</Link>
 		);
 	}
+
 	return (
 		<button
-			className={`btn ${props.size || 'default'} ${
-				props.inverse && 'btn--inverse'
-			} ${props.danger && 'btn--danger'}`}>
+			type={props.type || 'button'}
+			className={classes}
+			onClick={props.onClick}
+			disabled={props.disabled}>
 			{props.children}
 		</button>
 	);

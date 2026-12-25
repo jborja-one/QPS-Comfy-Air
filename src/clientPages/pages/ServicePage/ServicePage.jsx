@@ -92,7 +92,7 @@ function ServicePage({ serviceKey }) {
                     </section>
 
                     <div className="service-page_cta">
-                        <Link className="lg-btn bold-text" to="/contact">
+                        <Link className="lg-btn bold-text" to="/contact#quote">
                             {t('nav.freeQuote')}
                         </Link>
                     </div>
@@ -105,3 +105,4 @@ function ServicePage({ serviceKey }) {
 }
 
 export default ServicePage;
+

@@ -21,11 +21,9 @@ const NavLinks = () => {
 					{lang === 'en' ? 'ES' : 'EN'}
 				</button>
 			</li>
-			<li>
-				<Button className="btn" inverse onClick={() => navigate('/contact')}>
-					<p className="bold-text reg-text">{t('nav.bookNow')}</p>
-				</Button>
-			</li>
+			<Button className="btn" inverse to="/contact#quote">
+				<p className="bold-text reg-text">{t('nav.bookNow')}</p>
+			</Button>
 		</ul>
 	);
 };

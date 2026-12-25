@@ -74,7 +74,7 @@ function ContactPage() {
 					</div>
 				</div>
 
-				<div className="contact-form-wrap">
+				<div className="contact-form-wrap" id="quote">
 					<h2 className="lg-text reg-text text-center">
 						{t('nav.freeQuote')}
 					</h2>
