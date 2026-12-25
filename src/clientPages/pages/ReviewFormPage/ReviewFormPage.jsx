@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../../../images/Logo-nobg.png';
 import { useLanguage } from '../../../i18n/LanguageContext';
+import { usePageTitle } from '../../../shared/hooks/usePageTitle';
 import './ReviewFormPage.css';
 
 // Reviews go to Richar by email for now; he approves which ones get
@@ -10,6 +11,7 @@ const BUSINESS_EMAIL = 'richarborja@gmail.com';
 
 function ReviewPage() {
 	const { t } = useLanguage();
+	usePageTitle('titles.reviews');
 	const [reviewData, setReviewData] = useState({
 		fullName: '',
 		rating: '',

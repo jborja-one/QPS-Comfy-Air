@@ -163,6 +163,13 @@ export const translations = {
     },
 
     callBar: { call: 'Call Now', quote: 'Free Quote' },
+
+    titles: {
+      home: 'Heating & Cooling in Salt Lake County',
+      about: 'About Us',
+      contact: 'Contact Us',
+      reviews: 'Leave a Review',
+    },
   },
 
   es: {
@@ -329,5 +336,12 @@ export const translations = {
     },
 
     callBar: { call: 'Llame Ahora', quote: 'Cotización Gratis' },
+
+    titles: {
+      home: 'Calefacción y Aire Acondicionado en el Condado de Salt Lake',
+      about: 'Nosotros',
+      contact: 'Contáctenos',
+      reviews: 'Dejar una Reseña',
+    },
   },
 };

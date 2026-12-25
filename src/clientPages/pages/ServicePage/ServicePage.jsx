@@ -6,6 +6,7 @@ import ServiceHeader from '../../../images/why-choose-us.webp';
 import ChooseUs from '../../../images/why-choose-us.webp';
 import { servicesData } from './servicesData';
 import { useLanguage } from '../../../i18n/LanguageContext';
+import { usePageTitle } from '../../../shared/hooks/usePageTitle';
 
 import './ServicePage.css';
 
@@ -32,6 +33,8 @@ const CheckIcon = () => (
 function ServicePage({ serviceKey }) {
     const { t } = useLanguage();
     const service = servicesData[serviceKey];
+    usePageTitle(service.titleKey);
+
 
     return (
         <>

@@ -4,6 +4,7 @@ import WhyChooseUs from '../../components/WhyChooseUs/WhyChooseUs';
 import InfoCards from '../../components/InfoCards/InfoCards';
 import Button from '../../../shared/components/FormElements/Button';
 import { useLanguage } from '../../../i18n/LanguageContext';
+import { usePageTitle } from '../../../shared/hooks/usePageTitle';
 
 import ContactHeader from '../../../images/contact-header.webp';
 import User from '../../../images/user.webp';
@@ -14,6 +15,7 @@ import './ContactPage.css';
 const BUSINESS_EMAIL = 'richarborja@gmail.com';
 
 function ContactPage() {
+	usePageTitle('titles.contact');
 	const { t } = useLanguage();
 	const [formMessage, setFormMessage] = useState({
 		fullName: '',

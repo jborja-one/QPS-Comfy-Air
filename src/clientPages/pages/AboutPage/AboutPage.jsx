@@ -3,6 +3,7 @@ import Services from '../../components/ServiceCards/ServiceCards';
 import RicharPhoto from '../../../images/richar-photo.webp';
 import AboutUs from '../../../images/about-us-header.webp';
 import { useLanguage } from '../../../i18n/LanguageContext';
+import { usePageTitle } from '../../../shared/hooks/usePageTitle';
 
 import './AboutPage.css';
 
@@ -21,6 +22,7 @@ const CheckIcon = () => (
 
 const AboutPage = () => {
 	const { t } = useLanguage();
+	usePageTitle('titles.about');
 	const promises = t('aboutPage.promises');
 	return (
 		<>
