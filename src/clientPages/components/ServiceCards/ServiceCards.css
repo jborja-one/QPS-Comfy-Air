@@ -1,94 +1,92 @@
 .service-cards_container {
-    background-color: #f1f1f1;
-    padding-top: clamp(2.5rem, 8vw, 100px);
+    background: #eef7f8;
+    padding-top: clamp(2.5rem, 8vw, 90px)
 }
 
 .service-cards_title {
     font-size: clamp(1.8rem, 5vw, 3rem);
-    margin-bottom: clamp(2rem, 6vw, 100px);
-    padding: 0 1rem;
+    margin-bottom: clamp(2rem, 6vw, 70px);
+    padding: 0 1rem
 }
 
 .service-card_box {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: clamp(1.5rem, 4vw, 3rem);
+    gap: clamp(1.25rem, 4vw, 2.5rem);
     max-width: var(--max-width, 1200px);
     margin: 0 auto;
-    padding: 0 clamp(1rem, 5vw, 3rem) clamp(2.5rem, 8vw, 100px);
+    padding: 0 clamp(1rem, 5vw, 3rem) clamp(2.5rem, 8vw, 90px)
 }
 
 .service-card {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(4, 47, 55, .12)
 }
 
 .service-card_img {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    box-shadow: 15px 15px 20px lightgrey;
+    aspect-ratio: 4/3;
+    object-fit: cover
 }
 
 .service-card_content {
-    background-color: white;
-    width: 100%;
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    box-shadow: 15px 15px 20px lightgrey;
-    padding: var(--space-6, 1.5rem);
+    padding: 1.5rem
 }
 
 .service-card_title {
-    margin: var(--space-4, 1rem) 0;
+    margin: .25rem 0 1rem
 }
 
 .service-card_text {
     flex: 1;
-    margin-bottom: var(--space-6, 1.5rem);
+    margin-bottom: 1.5rem
+}
+
+.service-card_btn,
+.banner-btn {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    padding: .85rem 1.7rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: .2s
 }
 
 .service-card_btn {
-    font-family: var(--font-sans);
-    font-size: 21px;
-    padding: 1rem clamp(1.5rem, 6vw, 115px);
-    background-color: var(--color-accent, #09aeb8);
-    color: white;
-    text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    background: var(--color-accent, #09aeb8);
+    color: #fff
 }
 
 .service-card_btn:hover {
-    color: black;
-    background-color: var(--color-brand, #ffd764);
+    background: var(--color-brand, #ffd764);
+    color: #111
 }
 
 .mid-banner {
-    background-color: var(--color-brand, #ffd764);
+    background: linear-gradient(90deg, #f5c542, #ffd764);
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: clamp(1rem, 4vw, 3rem);
-    padding: clamp(2rem, 6vw, 100px) 1rem;
-    text-align: center;
+    gap: 1.25rem;
+    padding: clamp(2rem, 6vw, 70px) 1rem;
+    text-align: center
 }
 
 .banner-btn {
-    font-family: var(--font-sans);
-    font-size: 21px;
-    padding: 1rem clamp(1.5rem, 6vw, 115px);
-    background-color: #38373c;
-    color: white;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
+    background: #073b44;
+    color: #fff
 }
 
 .banner-btn:hover {
-    color: white;
-    background-color: var(--color-accent, #09aeb8);
+    background: #09aeb8
 }

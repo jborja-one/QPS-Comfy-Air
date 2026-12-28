@@ -25,3 +25,10 @@
         max-height: 360px;
     }
 }
+
+.home-about_content .md-btn {
+    width: fit-content;
+    padding: .85rem 1.7rem;
+    border-radius: 999px;
+    white-space: nowrap
+}

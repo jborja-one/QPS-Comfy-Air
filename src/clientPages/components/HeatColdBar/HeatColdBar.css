@@ -38,3 +38,13 @@
         margin-inline: auto;
     }
 }
+
+.hot-cold_content {
+    background: rgba(255, 215, 100, .94);
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .18)
+}
+
+.banner-logo {
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .22))
+}

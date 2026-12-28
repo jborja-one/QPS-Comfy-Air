@@ -113,3 +113,43 @@ p {
     justify-content: center;
     margin-top: 1.5rem;
 }
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding: 0 1rem
+}
+
+.review-quote-card {
+    background: #fff;
+    border: 1px solid #dcebee;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(4, 47, 55, .10);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem
+}
+
+.review-card-stars {
+    justify-content: flex-start;
+    margin: 0
+}
+
+.review-quote-card p {
+    flex: 1;
+    line-height: 1.6
+}
+
+.review-quote-card span {
+    color: #607d83;
+    font-size: .9rem
+}
+
+.reviews-actions .lg-btn {
+    border-radius: 999px;
+    padding: .85rem 1.6rem
+}
