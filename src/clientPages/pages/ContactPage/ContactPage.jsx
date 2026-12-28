@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
 
 import WhyChooseUs from '../../components/WhyChooseUs/WhyChooseUs';
 import InfoCards from '../../components/InfoCards/InfoCards';
-import Button from '../../../shared/components/FormElements/Button';
 import { useLanguage } from '../../../i18n/LanguageContext';
 import { usePageTitle } from '../../../shared/hooks/usePageTitle';
 
@@ -10,43 +9,30 @@ import ContactHeader from '../../../images/contact-header.webp';
 import User from '../../../images/user.webp';
 import './ContactPage.css';
 
-// Richar's email for quote requests. The product quote-form embed
-// replaces this whole submit handler later.
-const BUSINESS_EMAIL = 'richarborja@gmail.com';
+const CREW_API_URL = import.meta.env.VITE_CREW_API_URL || 'http://localhost:4000';
 
 function ContactPage() {
 	usePageTitle('titles.contact');
-	const { t } = useLanguage();
-	const [formMessage, setFormMessage] = useState({
-		fullName: '',
-		phoneNumber: '',
-		email: '',
-		service: '',
-		message: '',
-	});
-	const [notice, setNotice] = useState('');
+	const { lang, t } = useLanguage();
 
-	const { fullName, phoneNumber, email, service, message } = formMessage;
+	useEffect(() => {
+		const target = document.getElementById('crew-quote-form');
+		if (!target) return undefined;
+		target.innerHTML = '';
 
-	const handleChange = (e) => {
-		setFormMessage((prev) => ({
-			...prev,
-			[e.target.name]: e.target.value,
-		}));
-	};
+		const script = document.createElement('script');
+		script.src = `${CREW_API_URL}/embed/crew-quote.js`;
+		script.dataset.business = 'comfy-air';
+		script.dataset.api = CREW_API_URL;
+		script.dataset.lang = lang;
+		script.async = true;
+		document.body.appendChild(script);
 
-	const handleSubmit = (e) => {
-		e.preventDefault();
-
-		const subject = encodeURIComponent(
-			`Quote request: ${service} - ${fullName}`
-		);
-		const body = encodeURIComponent(
-			`Name: ${fullName}\nPhone: ${phoneNumber}\nEmail: ${email}\nService: ${service}\n\n${message}`
-		);
-		window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
-		setNotice(t('contact.notice'));
-	};
+		return () => {
+			script.remove();
+			target.innerHTML = '';
+		};
+	}, [lang]);
 
 	return (
 		<>
@@ -83,91 +69,7 @@ function ContactPage() {
 					<p className="md-text light-text text-center contact-form__subtitle">
 						{t('contact.formSubtitle')}
 					</p>
-					<form onSubmit={handleSubmit}>
-						<div className="contact-form__row">
-							<div className="form-floating">
-								<input
-									type="text"
-									name="fullName"
-									value={fullName}
-									onChange={handleChange}
-									className="form-control form-input"
-									id="floatingInput"
-									placeholder={t('contact.fullName')}
-									required
-								/>
-								<label htmlFor="floatingInput">{t('contact.fullName')}</label>
-							</div>
-							<div className="form-floating">
-								<input
-									type="tel"
-									name="phoneNumber"
-									value={phoneNumber}
-									onChange={handleChange}
-									className="form-control form-input"
-									id="floatingPhone"
-									placeholder={t('contact.phonePlaceholder')}
-									required
-								/>
-								<label htmlFor="floatingPhone">{t('contact.phone')}</label>
-							</div>
-						</div>
-						<div className="contact-form__row">
-							<div className="form-floating">
-								<input
-									type="email"
-									name="email"
-									value={email}
-									onChange={handleChange}
-									className="form-control form-input"
-									id="floatingEmail"
-									placeholder={t('contact.email')}
-									required
-								/>
-								<label htmlFor="floatingEmail">{t('contact.email')}</label>
-							</div>
-							<div className="form-floating">
-								<select
-									name="service"
-									value={service}
-									onChange={handleChange}
-									className="form-control form-input"
-									id="floatingSelect"
-									aria-label={t('contact.selectService')}
-									required>
-									<option value="">{t('contact.needHelp')}</option>
-									<option value="cooling">{t('contact.cooling')}</option>
-									<option value="heating">{t('contact.heating')}</option>
-									<option value="maintenance">{t('contact.maintenance')}</option>
-									<option value="diagnostic">{t('contact.diagnostics')}</option>
-								</select>
-								<label htmlFor="floatingSelect">
-									{t('contact.selectService')}
-								</label>
-							</div>
-						</div>
-						<div className="form-floating">
-							<textarea
-								className="form-control form-input"
-								name="message"
-								value={message}
-								onChange={handleChange}
-								placeholder={t('contact.messagePlaceholder')}
-								id="floatingTextarea"
-								required></textarea>
-							<label htmlFor="floatingTextarea">{t('contact.howHelp')}</label>
-						</div>
-						{notice && (
-							<p className="contact-form__notice" role="status">
-								{notice}
-							</p>
-						)}
-						<div className="contact-form__submit">
-							<Button className="md-btn" type="submit">
-								{t('contact.submit')}
-							</Button>
-						</div>
-					</form>
+					<div id="crew-quote-form" />
 				</div>
 			</section>
 
